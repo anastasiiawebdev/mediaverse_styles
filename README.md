@@ -14,6 +14,22 @@ npm run build
 Generated files are written to `build/`. Do not edit them by hand: change the variables in Figma, export, and rebuild.
 A GitHub Action runs the build on every pull request and fails if `build/` is out of date.
 
+## 🧩 Figma setup
+
+Every single value lives in a **variable**. **Styles** only bundle variables into something a designer applies in one click.
+
+| Figma | Content |
+|---|---|
+| Variables · **Primitives** | Raw colors (grey scale, red, alpha). Hidden from publishing |
+| Variables · **Semantic** (modes Dark, Light) | Role-based colors, e.g. `text/primary`, `surface/field`. Names describe the role, never the theme |
+| Variables · **Typography** | Font family, font styles, font sizes, line heights |
+| Variables · **Layout** | Spacing, radius, grid columns / gutter / margin |
+| **Text styles** | Font family, style, size and line height bound to Typography variables (letter spacing is set per style) |
+| **Grid styles** | Columns, gutter and margin bound to Layout variables |
+| **Gradient styles** | `gradient/*`, every stop bound to a `color/scrim/*` variable |
+
+There are no color styles: colors are applied as variables, so a frame switches theme by setting the Semantic mode.
+
 ## 🔄 Updating tokens from Figma
 
 1. Change the variables in Figma (collections **Primitives**, **Semantic** with modes Dark / Light, **Typography**, **Layout**).

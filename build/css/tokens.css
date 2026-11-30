@@ -239,8 +239,8 @@
   --grid-mobile-xs-margin: var(--spacing-24);
   --grid-mobile-md-gutter: var(--spacing-16);
   --grid-mobile-md-margin: var(--spacing-24);
-  --gradient-top-medium: linear-gradient(180deg, #181818 0%, rgba(24, 24, 24, 0.2) 100%);
-  --gradient-top-light: linear-gradient(180deg, rgba(24, 24, 24, 0.8) 0%, rgba(24, 24, 24, 0.2) 100%);
-  --gradient-bottom-medium: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, #181818 100%);
-  --gradient-bottom-light: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, rgba(24, 24, 24, 0.8) 100%);
+  --gradient-top-medium: linear-gradient(180deg, #181818 0%, rgba(24, 24, 24, 0.2) 100%); /** Scrim over key art: scrim/100 → scrim/20. Same in both modes. */
+  --gradient-top-light: linear-gradient(180deg, rgba(24, 24, 24, 0.8) 0%, rgba(24, 24, 24, 0.2) 100%); /** Scrim over key art: scrim/80 → scrim/20. Same in both modes. */
+  --gradient-bottom-medium: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, #181818 100%); /** Scrim over key art: scrim/0 → scrim/100. Same in both modes. */
+  --gradient-bottom-light: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, rgba(24, 24, 24, 0.8) 100%); /** Scrim over key art: scrim/0 → scrim/80. Same in both modes. */
 }

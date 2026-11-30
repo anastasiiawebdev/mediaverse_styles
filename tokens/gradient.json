@@ -12,6 +12,7 @@
           "color": "{color.scrim.20}"
         }
       ],
+      "$description": "Scrim over key art: scrim/100 → scrim/20. Same in both modes.",
       "$extensions": {
         "com.mediaverse.gradient": {
           "type": "linear",
@@ -31,6 +32,7 @@
           "color": "{color.scrim.20}"
         }
       ],
+      "$description": "Scrim over key art: scrim/80 → scrim/20. Same in both modes.",
       "$extensions": {
         "com.mediaverse.gradient": {
           "type": "linear",
@@ -50,6 +52,7 @@
           "color": "{color.scrim.100}"
         }
       ],
+      "$description": "Scrim over key art: scrim/0 → scrim/100. Same in both modes.",
       "$extensions": {
         "com.mediaverse.gradient": {
           "type": "linear",
@@ -69,6 +72,7 @@
           "color": "{color.scrim.80}"
         }
       ],
+      "$description": "Scrim over key art: scrim/0 → scrim/80. Same in both modes.",
       "$extensions": {
         "com.mediaverse.gradient": {
           "type": "linear",
