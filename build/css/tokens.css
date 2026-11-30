@@ -1,0 +1,246 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-grey-100: #ffffff;
+  --color-grey-150: #f5f5f5;
+  --color-grey-175: #ebebeb;
+  --color-grey-200: #e4e4e4;
+  --color-grey-225: #b8b8b8;
+  --color-grey-250: #a3a3a3;
+  --color-grey-300: #8b8b8b;
+  --color-grey-400: #6e6e6e;
+  --color-grey-500: #5b5b5b;
+  --color-grey-600: #353535;
+  --color-grey-700: #222222;
+  --color-grey-800: #181818;
+  --color-grey-900: #0e0e0e;
+  --color-red-300: #f28b82;
+  --color-red-700: #b3261e;
+  --color-black: #000000;
+  --color-alpha-white-50: rgba(255, 255, 255, 0.5019607843137255);
+  --color-alpha-white-30: rgba(255, 255, 255, 0.30196078431372547);
+  --color-alpha-grey-800-80: rgba(24, 24, 24, 0.8);
+  --color-alpha-grey-800-60: rgba(24, 24, 24, 0.6);
+  --color-alpha-grey-800-20: rgba(24, 24, 24, 0.2);
+  --color-alpha-grey-800-0: rgba(24, 24, 24, 0);
+  --font-family-primary: Helvetica; /** Single brand typeface (Helvetica) used by every text style. */
+  --font-style-light: Light;
+  --font-style-regular: Regular;
+  --font-style-bold: Bold;
+  --font-size-2xs: 8px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 22px;
+  --font-size-3xl: 26px;
+  --font-size-4xl: 36px;
+  --font-line-height-2xs: 8px;
+  --font-line-height-xs: 16px;
+  --font-line-height-sm: 20px;
+  --font-line-height-md: 24px;
+  --font-line-height-lg: 26px;
+  --font-line-height-xl: 28px;
+  --font-line-height-2xl: 30px;
+  --font-line-height-3xl: 44px;
+  --typography-display-small-font-weight: 700;
+  --typography-display-small-letter-spacing: 0;
+  --typography-title-extra-large-prominent-font-weight: 700;
+  --typography-title-extra-large-prominent-letter-spacing: 0;
+  --typography-title-extra-large-font-weight: 400;
+  --typography-title-extra-large-letter-spacing: 0;
+  --typography-title-large-font-weight: 400;
+  --typography-title-large-letter-spacing: 0;
+  --typography-title-large-light-font-weight: 300;
+  --typography-title-large-light-letter-spacing: 0;
+  --typography-title-medium-font-weight: 400;
+  --typography-title-medium-letter-spacing: 0;
+  --typography-title-medium-light-font-weight: 300;
+  --typography-title-medium-light-letter-spacing: 0;
+  --typography-title-small-font-weight: 400;
+  --typography-title-small-letter-spacing: 0;
+  --typography-title-small-light-font-weight: 300;
+  --typography-title-small-light-letter-spacing: 0;
+  --typography-body-extra-large-font-weight: 400;
+  --typography-body-extra-large-letter-spacing: 0.09px;
+  --typography-body-extra-large-light-font-weight: 300;
+  --typography-body-extra-large-light-letter-spacing: 0.09px;
+  --typography-body-large-font-weight: 400;
+  --typography-body-large-letter-spacing: 0.08px;
+  --typography-body-large-light-font-weight: 300;
+  --typography-body-large-light-letter-spacing: 0.08px;
+  --typography-body-medium-font-weight: 400;
+  --typography-body-medium-letter-spacing: 0.035px;
+  --typography-body-small-font-weight: 400;
+  --typography-body-small-letter-spacing: 0.048px;
+  --typography-label-extra-large-font-weight: 300;
+  --typography-label-extra-large-letter-spacing: 0.02px;
+  --typography-label-large-font-weight: 300;
+  --typography-label-large-letter-spacing: 0.016px;
+  --typography-label-large-prominent-font-weight: 400;
+  --typography-label-large-prominent-letter-spacing: 0;
+  --typography-label-medium-font-weight: 400;
+  --typography-label-medium-letter-spacing: 0.07px;
+  --typography-label-small-font-weight: 400;
+  --typography-label-small-letter-spacing: 0.06px;
+  --typography-label-small-prominent-font-weight: 700;
+  --typography-label-small-prominent-letter-spacing: 0;
+  --typography-label-extra-small-font-weight: 400;
+  --typography-label-extra-small-letter-spacing: 0;
+  --typography-label-extra-small-prominent-font-weight: 700;
+  --typography-label-extra-small-prominent-letter-spacing: 0;
+  --typography-label-extra-small-variant-font-weight: 700;
+  --typography-label-extra-small-variant-letter-spacing: 4.4px;
+  --typography-label-extra-small-variant-text-case: upper;
+  --spacing-0: 0;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-5: 5px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-full: 9999px;
+  --grid-web-xs-columns: 6;
+  --grid-web-xl-columns: 12;
+  --grid-mobile-xs-columns: 6;
+  --grid-mobile-md-columns: 12;
+  --color-text-primary: var(--color-grey-200); /** Titles and body text. Any surface. */
+  --color-text-secondary: var(--color-grey-225); /** Values, supporting text. ≥4.5:1 on all surfaces. */
+  --color-text-tertiary: var(--color-grey-300); /** Labels, meta info. ≥4.5:1 on surface/base and surface/overlay; not on surface/raised. */
+  --color-text-disabled: var(--color-grey-500); /** Disabled text. Exempt from contrast rules. */
+  --color-text-error: var(--color-red-300); /** Error messages on page surfaces. */
+  --color-text-on-inverse: var(--color-grey-800); /** Labels on fill/inverse (filled buttons, active chips). */
+  --color-text-on-field: var(--color-grey-700); /** Typed text and search hints on surface/field. */
+  --color-text-on-field-secondary: var(--color-grey-500); /** Labels and placeholders on surface/field. */
+  --color-text-on-field-error: var(--color-red-700); /** Error label inside surface/field. */
+  --color-text-on-page: var(--color-grey-700); /** Book text on surface/page. */
+  --color-text-on-disabled: var(--color-grey-900); /** Labels on fill/disabled. */
+  --color-surface-base: var(--color-grey-800); /** Page background, reader footer. */
+  --color-surface-overlay: var(--color-grey-700); /** Cards, chips, slides. */
+  --color-surface-raised: var(--color-grey-600); /** Bottom navigation, dropdowns. */
+  --color-surface-field: var(--color-grey-200); /** Input and search field background. */
+  --color-surface-page: var(--color-grey-200); /** Ebook reader page. */
+  --color-fill-inverse: var(--color-grey-200); /** High-emphasis fill: filled buttons, active chips. */
+  --color-fill-strong: var(--color-grey-200); /** Solid indicators: progress, slider dots, player controls. */
+  --color-fill-subtle: var(--color-grey-500); /** Decorative only: progress tracks, badges. Never use for text. */
+  --color-fill-disabled: var(--color-grey-500); /** Background of disabled buttons and fields. */
+  --color-icon-primary: var(--color-grey-200); /** Default icon color. */
+  --color-icon-on-field: var(--color-grey-800); /** Icons inside surface/field (search, clear). */
+  --color-icon-on-inverse: var(--color-grey-800); /** Icons on fill/inverse (filled buttons, active chips). */
+  --color-border-strong: var(--color-grey-200); /** Outlined buttons, inactive chips. */
+  --color-border-default: var(--color-grey-300); /** Badge outlines. Meets 3:1. */
+  --color-border-disabled: var(--color-grey-500); /** Outline of disabled controls. */
+  --color-on-media: var(--color-grey-100); /** Text and icons on images and scrims. Same in both modes. */
+  --color-text-overlay-medium: var(--color-alpha-white-50); /** Meta text on media. Same in both modes. */
+  --color-text-overlay-light: var(--color-alpha-white-30); /** Decorative text and tracks on media. Same in both modes. */
+  --color-media-overlay-medium: var(--color-alpha-grey-800-60); /** Darkens images under text. Same in both modes. */
+  --color-media-overlay-light: var(--color-alpha-grey-800-20); /** Light shade on images. Same in both modes. */
+  --color-scrim-0: var(--color-alpha-grey-800-0); /** Gradient stop over key art. Same in both modes. */
+  --color-scrim-20: var(--color-alpha-grey-800-20); /** Gradient stop over key art. Same in both modes. */
+  --color-scrim-80: var(--color-alpha-grey-800-80); /** Gradient stop over key art. Same in both modes. */
+  --color-scrim-100: var(--color-grey-800); /** Gradient stop over key art. Same in both modes. */
+  --typography-display-small-font-family: var(--font-family-primary);
+  --typography-display-small-font-size: var(--font-size-4xl);
+  --typography-display-small-line-height: var(--font-line-height-3xl);
+  --typography-title-extra-large-prominent-font-family: var(--font-family-primary);
+  --typography-title-extra-large-prominent-font-size: var(--font-size-3xl);
+  --typography-title-extra-large-prominent-line-height: var(--font-line-height-2xl);
+  --typography-title-extra-large-font-family: var(--font-family-primary);
+  --typography-title-extra-large-font-size: var(--font-size-3xl);
+  --typography-title-extra-large-line-height: var(--font-line-height-2xl);
+  --typography-title-large-font-family: var(--font-family-primary);
+  --typography-title-large-font-size: var(--font-size-2xl);
+  --typography-title-large-line-height: var(--font-line-height-xl);
+  --typography-title-large-light-font-family: var(--font-family-primary);
+  --typography-title-large-light-font-size: var(--font-size-2xl);
+  --typography-title-large-light-line-height: var(--font-line-height-xl);
+  --typography-title-medium-font-family: var(--font-family-primary);
+  --typography-title-medium-font-size: var(--font-size-md);
+  --typography-title-medium-line-height: var(--font-line-height-md);
+  --typography-title-medium-light-font-family: var(--font-family-primary);
+  --typography-title-medium-light-font-size: var(--font-size-md);
+  --typography-title-medium-light-line-height: var(--font-line-height-md);
+  --typography-title-small-font-family: var(--font-family-primary);
+  --typography-title-small-font-size: var(--font-size-sm);
+  --typography-title-small-line-height: var(--font-line-height-sm);
+  --typography-title-small-light-font-family: var(--font-family-primary);
+  --typography-title-small-light-font-size: var(--font-size-sm);
+  --typography-title-small-light-line-height: var(--font-line-height-sm);
+  --typography-body-extra-large-font-family: var(--font-family-primary);
+  --typography-body-extra-large-font-size: var(--font-size-lg);
+  --typography-body-extra-large-line-height: var(--font-line-height-lg);
+  --typography-body-extra-large-light-font-family: var(--font-family-primary);
+  --typography-body-extra-large-light-font-size: var(--font-size-lg);
+  --typography-body-extra-large-light-line-height: var(--font-line-height-lg);
+  --typography-body-large-font-family: var(--font-family-primary);
+  --typography-body-large-font-size: var(--font-size-md);
+  --typography-body-large-line-height: var(--font-line-height-md);
+  --typography-body-large-light-font-family: var(--font-family-primary);
+  --typography-body-large-light-font-size: var(--font-size-md);
+  --typography-body-large-light-line-height: var(--font-line-height-md);
+  --typography-body-medium-font-family: var(--font-family-primary);
+  --typography-body-medium-font-size: var(--font-size-sm);
+  --typography-body-medium-line-height: var(--font-line-height-sm);
+  --typography-body-small-font-family: var(--font-family-primary);
+  --typography-body-small-font-size: var(--font-size-xs);
+  --typography-body-small-line-height: var(--font-line-height-xs);
+  --typography-label-extra-large-font-family: var(--font-family-primary);
+  --typography-label-extra-large-font-size: var(--font-size-xl);
+  --typography-label-extra-large-line-height: var(--font-line-height-md);
+  --typography-label-large-font-family: var(--font-family-primary);
+  --typography-label-large-font-size: var(--font-size-md);
+  --typography-label-large-line-height: var(--font-line-height-sm);
+  --typography-label-large-prominent-font-family: var(--font-family-primary);
+  --typography-label-large-prominent-font-size: var(--font-size-md);
+  --typography-label-large-prominent-line-height: var(--font-line-height-sm);
+  --typography-label-medium-font-family: var(--font-family-primary);
+  --typography-label-medium-font-size: var(--font-size-sm);
+  --typography-label-medium-line-height: var(--font-line-height-xs);
+  --typography-label-small-font-family: var(--font-family-primary);
+  --typography-label-small-font-size: var(--font-size-xs);
+  --typography-label-small-line-height: var(--font-line-height-xs);
+  --typography-label-small-prominent-font-family: var(--font-family-primary);
+  --typography-label-small-prominent-font-size: var(--font-size-xs);
+  --typography-label-small-prominent-line-height: var(--font-line-height-xs);
+  --typography-label-extra-small-font-family: var(--font-family-primary);
+  --typography-label-extra-small-font-size: var(--font-size-2xs);
+  --typography-label-extra-small-line-height: var(--font-line-height-2xs);
+  --typography-label-extra-small-prominent-font-family: var(--font-family-primary);
+  --typography-label-extra-small-prominent-font-size: var(--font-size-2xs);
+  --typography-label-extra-small-prominent-line-height: var(--font-line-height-2xs);
+  --typography-label-extra-small-variant-font-family: var(--font-family-primary);
+  --typography-label-extra-small-variant-font-size: var(--font-size-2xs);
+  --typography-label-extra-small-variant-line-height: var(--font-line-height-2xs);
+  --grid-web-xs-gutter: var(--spacing-16);
+  --grid-web-xs-margin: var(--spacing-24);
+  --grid-web-xl-gutter: var(--spacing-48);
+  --grid-web-xl-margin: var(--spacing-96);
+  --grid-mobile-xs-gutter: var(--spacing-16);
+  --grid-mobile-xs-margin: var(--spacing-24);
+  --grid-mobile-md-gutter: var(--spacing-16);
+  --grid-mobile-md-margin: var(--spacing-24);
+  --gradient-top-medium: linear-gradient(180deg, #181818 0%, rgba(24, 24, 24, 0.2) 100%);
+  --gradient-top-light: linear-gradient(180deg, rgba(24, 24, 24, 0.8) 0%, rgba(24, 24, 24, 0.2) 100%);
+  --gradient-bottom-medium: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, #181818 100%);
+  --gradient-bottom-light: linear-gradient(180deg, rgba(24, 24, 24, 0) 0%, rgba(24, 24, 24, 0.8) 100%);
+}

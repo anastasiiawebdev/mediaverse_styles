@@ -1,0 +1,80 @@
+{
+  "gradient": {
+    "top medium": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.100}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.20}"
+        }
+      ],
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "top light": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.80}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.20}"
+        }
+      ],
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "bottom medium": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.0}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.100}"
+        }
+      ],
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "bottom light": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.0}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.80}"
+        }
+      ],
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    }
+  }
+}
