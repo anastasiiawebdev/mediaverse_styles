@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+  Do not edit directly, this file was auto-generated.
+-->
+<resources>
+  <color name="color_text_primary">#ff181818</color>
+  <color name="color_text_secondary">#ff5b5b5b</color>
+  <color name="color_text_tertiary">#ff6e6e6e</color>
+  <color name="color_text_disabled">#ffa3a3a3</color>
+  <color name="color_text_error">#ffb3261e</color>
+  <color name="color_text_on_inverse">#ffffffff</color>
+  <color name="color_text_on_field">#ff222222</color>
+  <color name="color_text_on_field_secondary">#ff5b5b5b</color>
+  <color name="color_text_on_field_error">#ffb3261e</color>
+  <color name="color_text_on_page">#ff222222</color>
+  <color name="color_text_on_disabled">#ffa3a3a3</color>
+  <color name="color_surface_base">#ffffffff</color>
+  <color name="color_surface_overlay">#fff5f5f5</color>
+  <color name="color_surface_raised">#ffebebeb</color>
+  <color name="color_surface_field">#ffebebeb</color>
+  <color name="color_surface_page">#ffe4e4e4</color>
+  <color name="color_fill_inverse">#ff181818</color>
+  <color name="color_fill_strong">#ff181818</color>
+  <color name="color_fill_subtle">#ffe4e4e4</color>
+  <color name="color_fill_disabled">#ffe4e4e4</color>
+  <color name="color_icon_primary">#ff181818</color>
+  <color name="color_icon_on_field">#ff181818</color>
+  <color name="color_icon_on_inverse">#ffffffff</color>
+  <color name="color_border_strong">#ff181818</color>
+  <color name="color_border_default">#ff6e6e6e</color>
+  <color name="color_border_disabled">#ffa3a3a3</color>
+  <color name="color_on_media">#ffffffff</color>
+  <color name="color_text_overlay_medium">#80ffffff</color>
+  <color name="color_text_overlay_light">#4dffffff</color>
+  <color name="color_media_overlay_medium">#99181818</color>
+  <color name="color_media_overlay_light">#33181818</color>
+  <color name="color_scrim_0">#00181818</color>
+  <color name="color_scrim_20">#33181818</color>
+  <color name="color_scrim_80">#cc181818</color>
+  <color name="color_scrim_100">#ff181818</color>
+</resources>

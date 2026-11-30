@@ -1,0 +1,195 @@
+{
+  "color": {
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Titles and body text. Any surface."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.grey.500}",
+        "$description": "Values, supporting text. ≥4.5:1 on all surfaces."
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.grey.400}",
+        "$description": "Labels, meta info. ≥4.5:1 on surface/base and surface/overlay; not on surface/raised."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.250}",
+        "$description": "Disabled text. Exempt from contrast rules."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Error messages on page surfaces."
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Labels on fill/inverse (filled buttons, active chips)."
+      },
+      "on-field": {
+        "$type": "color",
+        "$value": "{color.grey.700}",
+        "$description": "Typed text and search hints on surface/field."
+      },
+      "on-field-secondary": {
+        "$type": "color",
+        "$value": "{color.grey.500}",
+        "$description": "Labels and placeholders on surface/field."
+      },
+      "on-field-error": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Error label inside surface/field."
+      },
+      "on-page": {
+        "$type": "color",
+        "$value": "{color.grey.700}",
+        "$description": "Book text on surface/page."
+      },
+      "on-disabled": {
+        "$type": "color",
+        "$value": "{color.grey.250}",
+        "$description": "Labels on fill/disabled."
+      }
+    },
+    "surface": {
+      "base": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Page background, reader footer."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{color.grey.150}",
+        "$description": "Cards, chips, slides."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.grey.175}",
+        "$description": "Bottom navigation, dropdowns."
+      },
+      "field": {
+        "$type": "color",
+        "$value": "{color.grey.175}",
+        "$description": "Input and search field background."
+      },
+      "page": {
+        "$type": "color",
+        "$value": "{color.grey.200}",
+        "$description": "Ebook reader page."
+      }
+    },
+    "fill": {
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "High-emphasis fill: filled buttons, active chips."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Solid indicators: progress, slider dots, player controls."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.grey.200}",
+        "$description": "Decorative only: progress tracks, badges. Never use for text."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.200}",
+        "$description": "Background of disabled buttons and fields."
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Default icon color."
+      },
+      "on-field": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Icons inside surface/field (search, clear)."
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{color.grey.100}",
+        "$description": "Icons on fill/inverse (filled buttons, active chips)."
+      }
+    },
+    "border": {
+      "strong": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Outlined buttons, inactive chips."
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{color.grey.400}",
+        "$description": "Badge outlines. Meets 3:1."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.250}",
+        "$description": "Outline of disabled controls."
+      }
+    },
+    "on-media": {
+      "$type": "color",
+      "$value": "{color.grey.100}",
+      "$description": "Text and icons on images and scrims. Same in both modes."
+    },
+    "text-overlay": {
+      "medium": {
+        "$type": "color",
+        "$value": "{color.alpha.white-50}",
+        "$description": "Meta text on media. Same in both modes."
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.alpha.white-30}",
+        "$description": "Decorative text and tracks on media. Same in both modes."
+      }
+    },
+    "media-overlay": {
+      "medium": {
+        "$type": "color",
+        "$value": "{color.alpha.grey-800-60}",
+        "$description": "Darkens images under text. Same in both modes."
+      },
+      "light": {
+        "$type": "color",
+        "$value": "{color.alpha.grey-800-20}",
+        "$description": "Light shade on images. Same in both modes."
+      }
+    },
+    "scrim": {
+      "0": {
+        "$type": "color",
+        "$value": "{color.alpha.grey-800-0}",
+        "$description": "Gradient stop over key art. Same in both modes."
+      },
+      "20": {
+        "$type": "color",
+        "$value": "{color.alpha.grey-800-20}",
+        "$description": "Gradient stop over key art. Same in both modes."
+      },
+      "80": {
+        "$type": "color",
+        "$value": "{color.alpha.grey-800-80}",
+        "$description": "Gradient stop over key art. Same in both modes."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.grey.800}",
+        "$description": "Gradient stop over key art. Same in both modes."
+      }
+    }
+  }
+}

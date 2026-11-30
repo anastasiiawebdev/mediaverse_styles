@@ -1,0 +1,84 @@
+{
+  "gradient": {
+    "top medium": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.100}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.20}"
+        }
+      ],
+      "$description": "Scrim over key art: scrim/100 → scrim/20. Same in both modes.",
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "top light": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.80}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.20}"
+        }
+      ],
+      "$description": "Scrim over key art: scrim/80 → scrim/20. Same in both modes.",
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "bottom medium": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.0}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.100}"
+        }
+      ],
+      "$description": "Scrim over key art: scrim/0 → scrim/100. Same in both modes.",
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    },
+    "bottom light": {
+      "$type": "gradient",
+      "$value": [
+        {
+          "position": 0,
+          "color": "{color.scrim.0}"
+        },
+        {
+          "position": 1,
+          "color": "{color.scrim.80}"
+        }
+      ],
+      "$description": "Scrim over key art: scrim/0 → scrim/80. Same in both modes.",
+      "$extensions": {
+        "com.mediaverse.gradient": {
+          "type": "linear",
+          "rotation": 180
+        }
+      }
+    }
+  }
+}

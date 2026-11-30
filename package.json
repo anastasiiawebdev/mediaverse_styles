@@ -1,14 +1,13 @@
 {
   "name": "mediaverse_styles",
   "version": "1.0.0",
-  "description": "Design tokens for Mediaverse, exported from Figma and built with Style Dictionary for CSS, iOS, Android and JSON",
+  "description": "Design tokens for Mediaverse, exported from Figma variables (Dark and Light themes) and built with Style Dictionary for CSS, iOS, Android and JSON",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run clean && style-dictionary build --config config/style-dictionary.config.js",
-    "clean": "node -e \"require('fs').rmSync('build', { recursive: true, force: true })\""
+    "build": "node scripts/build.js"
   },
   "keywords": [
     "design-tokens",
