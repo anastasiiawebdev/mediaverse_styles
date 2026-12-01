@@ -1,0 +1,217 @@
+{
+  "button": {
+    "filled": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.fill.inverse}",
+        "$description": "Filled button: enabled and focused."
+      },
+      "background-hover": {
+        "$type": "color",
+        "$value": "{color.fill.inverse-hover}",
+        "$description": "Filled button: hovered and pressed."
+      },
+      "background-disabled": {
+        "$type": "color",
+        "$value": "{color.fill.disabled}",
+        "$description": "Filled button: disabled."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.text.on-inverse}",
+        "$description": "Filled button label."
+      },
+      "label-disabled": {
+        "$type": "color",
+        "$value": "{color.text.on-disabled}",
+        "$description": "Filled button label: disabled."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.icon.on-inverse}",
+        "$description": "Filled button icon."
+      },
+      "icon-disabled": {
+        "$type": "color",
+        "$value": "{color.text.on-disabled}",
+        "$description": "Filled button icon: disabled."
+      }
+    },
+    "outlined": {
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.strong}",
+        "$description": "Outlined button: enabled and focused."
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{color.border.strong-hover}",
+        "$description": "Outlined button: hovered and pressed."
+      },
+      "border-disabled": {
+        "$type": "color",
+        "$value": "{color.border.disabled}",
+        "$description": "Outlined button: disabled."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.text.primary}",
+        "$description": "Outlined button label."
+      },
+      "label-hover": {
+        "$type": "color",
+        "$value": "{color.text.primary-hover}",
+        "$description": "Outlined button label: hovered and pressed."
+      },
+      "label-disabled": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Outlined button label: disabled."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.icon.primary}",
+        "$description": "Outlined button icon."
+      },
+      "icon-hover": {
+        "$type": "color",
+        "$value": "{color.icon.primary-hover}",
+        "$description": "Outlined button icon: hovered and pressed."
+      },
+      "icon-disabled": {
+        "$type": "color",
+        "$value": "{color.icon.disabled}",
+        "$description": "Outlined button icon: disabled."
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.border.focus}",
+      "$description": "Focus ring around buttons."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Corner radius."
+    },
+    "radius-pressed": {
+      "$type": "dimension",
+      "$value": "{radius.10}",
+      "$description": "Corner radius while pressed."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Space between icon and label."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{spacing.14}",
+      "$description": "Top and bottom padding."
+    }
+  },
+  "icon-button": {
+    "background-hover": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}",
+      "$description": "Standard icon button: hovered and pressed."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "Outlined icon button: enabled and focused."
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.strong-hover}",
+      "$description": "Outlined icon button: hovered and pressed."
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{color.border.disabled}",
+      "$description": "Outlined icon button: disabled."
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.icon.primary}",
+      "$description": "Icon."
+    },
+    "icon-hover": {
+      "$type": "color",
+      "$value": "{color.icon.primary-hover}",
+      "$description": "Icon of outlined icon button: hovered and pressed."
+    },
+    "icon-disabled": {
+      "$type": "color",
+      "$value": "{color.icon.disabled}",
+      "$description": "Icon: disabled."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.border.focus}",
+      "$description": "Focus ring."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Corner radius."
+    },
+    "radius-pressed": {
+      "$type": "dimension",
+      "$value": "{radius.10}",
+      "$description": "Corner radius while pressed."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.10}",
+      "$description": "Internal spacing."
+    }
+  },
+  "vertical-button": {
+    "background-pressed": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}",
+      "$description": "Pressed background."
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "Label."
+    },
+    "label-disabled": {
+      "$type": "color",
+      "$value": "{color.text.disabled}",
+      "$description": "Label: disabled."
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.icon.primary}",
+      "$description": "Icon."
+    },
+    "icon-disabled": {
+      "$type": "color",
+      "$value": "{color.icon.disabled}",
+      "$description": "Icon: disabled."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.border.focus}",
+      "$description": "Focus ring."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.10}",
+      "$description": "Corner radius of the pressed background and focus ring."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.10}",
+      "$description": "Space between icon and label."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{spacing.6}",
+      "$description": "Top and bottom padding."
+    }
+  }
+}

@@ -55,6 +55,11 @@
         "$type": "color",
         "$value": "{color.grey.250}",
         "$description": "Labels on fill/disabled."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "Labels of hovered and pressed outlined buttons."
       }
     },
     "surface": {
@@ -104,6 +109,11 @@
         "$type": "color",
         "$value": "{color.grey.200}",
         "$description": "Background of disabled buttons and fields."
+      },
+      "inverse-hover": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "Hovered and pressed filled buttons."
       }
     },
     "icon": {
@@ -121,6 +131,16 @@
         "$type": "color",
         "$value": "{color.grey.100}",
         "$description": "Icons on fill/inverse (filled buttons, active chips)."
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "Icons of hovered and pressed buttons."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.250}",
+        "$description": "Icons of disabled controls on page surfaces."
       }
     },
     "border": {
@@ -138,6 +158,16 @@
         "$type": "color",
         "$value": "{color.grey.250}",
         "$description": "Outline of disabled controls."
+      },
+      "strong-hover": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "Outline of hovered and pressed outlined buttons."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.black}",
+        "$description": "Keyboard focus ring."
       }
     },
     "on-media": {

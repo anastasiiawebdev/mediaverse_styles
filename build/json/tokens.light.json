@@ -39,7 +39,8 @@
       "on-field-secondary": "#5b5b5b",
       "on-field-error": "#b3261e",
       "on-page": "#222222",
-      "on-disabled": "#a3a3a3"
+      "on-disabled": "#a3a3a3",
+      "primary-hover": "#000000"
     },
     "surface": {
       "base": "#ffffff",
@@ -52,17 +53,22 @@
       "inverse": "#181818",
       "strong": "#181818",
       "subtle": "#e4e4e4",
-      "disabled": "#e4e4e4"
+      "disabled": "#e4e4e4",
+      "inverse-hover": "#000000"
     },
     "icon": {
       "primary": "#181818",
       "on-field": "#181818",
-      "on-inverse": "#ffffff"
+      "on-inverse": "#ffffff",
+      "primary-hover": "#000000",
+      "disabled": "#a3a3a3"
     },
     "border": {
       "strong": "#181818",
       "default": "#6e6e6e",
-      "disabled": "#a3a3a3"
+      "disabled": "#a3a3a3",
+      "strong-hover": "#000000",
+      "focus": "#000000"
     },
     "on-media": "#ffffff",
     "text-overlay": {
@@ -453,5 +459,56 @@
         "color": "#181818cc"
       }
     ]
+  },
+  "button": {
+    "filled": {
+      "background": "#181818",
+      "background-hover": "#000000",
+      "background-disabled": "#e4e4e4",
+      "label": "#ffffff",
+      "label-disabled": "#a3a3a3",
+      "icon": "#ffffff",
+      "icon-disabled": "#a3a3a3"
+    },
+    "outlined": {
+      "border": "#181818",
+      "border-hover": "#000000",
+      "border-disabled": "#a3a3a3",
+      "label": "#181818",
+      "label-hover": "#000000",
+      "label-disabled": "#a3a3a3",
+      "icon": "#181818",
+      "icon-hover": "#000000",
+      "icon-disabled": "#a3a3a3"
+    },
+    "focus-ring": "#000000",
+    "radius": 9999,
+    "radius-pressed": 10,
+    "gap": 8,
+    "padding-y": 14
+  },
+  "icon-button": {
+    "background-hover": "#f5f5f5",
+    "border": "#181818",
+    "border-hover": "#000000",
+    "border-disabled": "#a3a3a3",
+    "icon": "#181818",
+    "icon-hover": "#000000",
+    "icon-disabled": "#a3a3a3",
+    "focus-ring": "#000000",
+    "radius": 9999,
+    "radius-pressed": 10,
+    "gap": 10
+  },
+  "vertical-button": {
+    "background-pressed": "#f5f5f5",
+    "label": "#181818",
+    "label-disabled": "#a3a3a3",
+    "icon": "#181818",
+    "icon-disabled": "#a3a3a3",
+    "focus-ring": "#000000",
+    "radius": 10,
+    "gap": 10,
+    "padding-y": 6
   }
 }

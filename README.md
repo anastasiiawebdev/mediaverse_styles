@@ -2,6 +2,22 @@
 
 Design tokens for Mediaverse. The source of truth is **Figma variables** (Dark and Light themes); this repo turns them into code for CSS, iOS and Android with **Style Dictionary 5**.
 
+## 🧱 Three tiers
+
+```
+Tier 1  Primitive   color/grey/800 = #181818
+           ↑
+Tier 2  Semantic    color/fill/inverse = {color.grey.200} (Dark) / {color.grey.800} (Light)
+           ↑
+Tier 3  Component   button/filled/background = {color.fill.inverse}
+```
+
+- **Primitives** hold raw values. They are not used directly in designs or apps.
+- **Semantic** tokens name a role (`text/primary`, `surface/field`) and are the only tier with themes.
+- **Component** tokens name a part of one component. They have no modes: they point to semantic tokens, so they follow Dark / Light automatically. Today: Button, Icon button, Vertical button.
+
+Screens use semantic tokens. Components use component tokens, so a component can be tuned without touching other components.
+
 ## ▶️ Usage
 
 Requires Node.js 22 or newer.
@@ -24,6 +40,7 @@ Every single value lives in a **variable**. **Styles** only bundle variables int
 | Variables · **Semantic** (modes Dark, Light) | Role-based colors, e.g. `text/primary`, `surface/field`. Names describe the role, never the theme |
 | Variables · **Typography** | Font family, font styles, font sizes, line heights |
 | Variables · **Layout** | Spacing, radius, grid columns / gutter / margin |
+| Variables · **Components** (one mode) | Component tokens, e.g. `button/filled/background → color/fill/inverse`, `button/radius → radius/full` |
 | **Text styles** | Font family, style, size and line height bound to Typography variables (letter spacing is set per style) |
 | **Grid styles** | Columns, gutter and margin bound to Layout variables |
 | **Gradient styles** | `gradient/*`, every stop bound to a `color/scrim/*` variable |
@@ -32,7 +49,7 @@ There are no color styles: colors are applied as variables, so a frame switches 
 
 ## 🔄 Updating tokens from Figma
 
-1. Change the variables in Figma (collections **Primitives**, **Semantic** with modes Dark / Light, **Typography**, **Layout**).
+1. Change the variables in Figma (collections **Primitives**, **Semantic** with modes Dark / Light, **Typography**, **Layout**, **Components**).
 2. Export them as DTCG JSON into `tokens/`, one file per collection and mode (see below). Keep the aliases as references like `{color.grey.800}`, not hex values.
 3. On a new branch, run `npm run build`, and open a pull request. The diff shows exactly which tokens changed.
 
@@ -47,6 +64,7 @@ Automatic sync from Figma needs the Figma Variables REST API, which is only avai
 | `tokens/semantic.light.json` | Semantic collection, Light mode | The same names with Light values, e.g. `text/primary → {color.grey.800}` |
 | `tokens/typography.json` | Typography collection + text styles | Font family, sizes, line heights, and one group per text style |
 | `tokens/layout.json` | Layout collection | Spacing, radius, grid columns / gutter / margin |
+| `tokens/components.json` | Components collection | Component tokens; values reference semantic and layout tokens |
 | `tokens/gradient.json` | Gradient paint styles | Scrim gradients; the stops reference `color/scrim/*` |
 
 Both semantic files must contain the same token names. Developers use one name, the platform picks the theme.
@@ -63,8 +81,8 @@ Both semantic files must contain the same token names. Developers use one name, 
 
 ### Themes per platform
 
-- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. (The build warns that `theme-light.css` references tokens outside the file; that is intended.)
-- **iOS**: add `Colors.xcassets` to the app. `MediaverseColor.textPrimary` follows the system appearance automatically.
+- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. Component tokens point at semantic ones (`--button-filled-background: var(--color-fill-inverse)`), so they switch too. (The build warns that `theme-light.css` references tokens outside the file; that is intended.)
+- **iOS**: add `Colors.xcassets` to the app. `MediaverseColor.textPrimary` and `MediaverseColor.buttonFilledBackground` follow the system appearance automatically.
 - **Android**: copy the `values` and `values-night` folders into `res/`. `@color/color_text_primary` follows the system dark mode automatically.
 - **Compose**: pick `MediaverseDarkColors` or `MediaverseLightColors` with `isSystemInDarkTheme()`.
 

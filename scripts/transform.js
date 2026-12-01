@@ -12,6 +12,7 @@ const original = (token) => token.original.$value ?? token.original.value;
 export const isColor = (token) => typeOf(token) === 'color';
 export const isSize = (token) => ['dimension', 'fontSize'].includes(typeOf(token));
 export const isSemantic = (token) => token.filePath.includes('semantic.');
+export const isComponent = (token) => token.filePath.includes('components.json');
 export const isTypography = (token) => token.path[0] === 'typography';
 export const isLetterSpacing = (token) => isTypography(token) && token.path.at(-1) === 'letterSpacing';
 
