@@ -49,6 +49,37 @@ const eachTextStyle = (node, fn) => {
   Object.values(node).forEach((child) => eachTextStyle(child, fn));
 };
 
+const HEADER = '/**\n * Do not edit directly, this file was auto-generated.\n */\n\n';
+
+// Groups typography tokens into text styles and returns CSS declarations for each.
+const textStyles = (tokens) => {
+  const styles = new Map();
+  for (const token of tokens) {
+    const key = token.path.slice(0, -1).join('-').replace(/\s+/g, '-');
+    if (!styles.has(key)) styles.set(key, {});
+    styles.get(key)[token.path.at(-1)] = { value: val(token), original: original(token) };
+  }
+  return [...styles].map(([key, s]) => {
+    const family = String(s.fontFamily.value).replace(/^'|'$/g, '');
+    const declarations = [`font: ${s.fontStyle.value} ${s.fontWeight.value} ${s.fontSize.value}/${s.lineHeight.value} '${family}', sans-serif;`];
+    if (Number(s.letterSpacing.original)) declarations.push(`letter-spacing: ${s.letterSpacing.value};`);
+    if (TEXT_TRANSFORM[s.textCase.value]) declarations.push(`text-transform: ${TEXT_TRANSFORM[s.textCase.value]};`);
+    if (s.textDecoration.value !== 'none') declarations.push(`text-decoration: ${s.textDecoration.value};`);
+    return { name: key.replace(/^typography-/, 'font-'), declarations };
+  });
+};
+
+// Nested object with the token path, every value is var(--token-name).
+const cssVarTree = (tokens) => {
+  const tree = {};
+  for (const token of tokens) {
+    let node = tree;
+    token.path.slice(0, -1).forEach((k) => (node = node[k] ??= {}));
+    node[token.path.at(-1)] = `var(--${token.name})`;
+  }
+  return tree;
+};
+
 export const hooks = {
   preprocessors: {
     'figma/typography': (dictionary) => {
@@ -100,21 +131,42 @@ export const hooks = {
   formats: {
     // One CSS class per Figma text style: font shorthand + letter spacing + text case.
     'css/typography-classes': ({ dictionary }) => {
-      const styles = new Map();
-      for (const token of dictionary.allTokens) {
-        const key = token.path.slice(0, -1).join('-').replace(/\s+/g, '-');
-        if (!styles.has(key)) styles.set(key, {});
-        styles.get(key)[token.path.at(-1)] = { value: val(token), original: original(token) };
-      }
-      const rules = [...styles].map(([name, s]) => {
-        const family = String(s.fontFamily.value).replace(/^'|'$/g, '');
-        const declarations = [`font: ${s.fontStyle.value} ${s.fontWeight.value} ${s.fontSize.value}/${s.lineHeight.value} '${family}', sans-serif;`];
-        if (Number(s.letterSpacing.original)) declarations.push(`letter-spacing: ${s.letterSpacing.value};`);
-        if (TEXT_TRANSFORM[s.textCase.value]) declarations.push(`text-transform: ${TEXT_TRANSFORM[s.textCase.value]};`);
-        if (s.textDecoration.value !== 'none') declarations.push(`text-decoration: ${s.textDecoration.value};`);
-        return `.${name.replace(/^typography-/, 'font-')} {\n${declarations.map((d) => `  ${d}`).join('\n')}\n}`;
-      });
-      return `/**\n * Do not edit directly, this file was auto-generated.\n */\n\n${rules.join('\n\n')}\n`;
+      const rules = textStyles(dictionary.allTokens).map(({ name, declarations }) => `.${name} {\n${declarations.map((d) => `  ${d}`).join('\n')}\n}`);
+      return `${HEADER}${rules.join('\n\n')}\n`;
+    },
+
+    // SCSS for Angular (or any Sass project). Variables point at the CSS custom
+    // properties, so they follow the theme; one mixin per text style.
+    'scss/css-var-references': ({ dictionary }) => {
+      const variables = dictionary.allTokens.map((token) => `$${token.name}: var(--${token.name});`);
+      const typography = dictionary.unfilteredAllTokens.filter(isTypography);
+      const mixins = textStyles(typography).map(({ name, declarations }) => `@mixin ${name} {\n${declarations.map((d) => `  ${d}`).join('\n')}\n}`);
+      return `${HEADER.replace('auto-generated.', 'auto-generated.\n * Variables point at the CSS custom properties in tokens.css, so they follow the theme.\n * Usage: @use "@mediaverse/tokens/scss" as tokens; then tokens.$color-text-primary, @include tokens.font-body-large;')}// Tokens\n${variables.join('\n')}\n\n// Text styles\n${mixins.join('\n\n')}\n`;
+    },
+
+    // ES module for TypeScript / JavaScript: the same tree as the tokens, every
+    // value is the CSS custom property, so it follows the theme.
+    'javascript/css-var-module': ({ dictionary }) => {
+      const tree = cssVarTree(dictionary.allTokens);
+      return `${HEADER}export const tokens = ${JSON.stringify(tree, null, 2)};
+
+export const themes = ['dark', 'light'];
+
+/** Switches the theme by setting data-theme on <html> (or another root element). */
+export function setTheme(theme, root = document.documentElement) {
+  root.dataset.theme = theme;
+}
+`;
+    },
+
+    'typescript/css-var-module-declarations': ({ dictionary }) => {
+      const tree = cssVarTree(dictionary.allTokens);
+      return `${HEADER}export declare const tokens: ${JSON.stringify(tree, null, 2)};
+
+export type Theme = 'dark' | 'light';
+export declare const themes: readonly Theme[];
+export declare function setTheme(theme: Theme, root?: HTMLElement): void;
+`;
     },
 
     // Android letter spacing is a unitless float (em), which the built-in
