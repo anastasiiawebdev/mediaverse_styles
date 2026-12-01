@@ -73,7 +73,9 @@ Both semantic files must contain the same token names. Developers use one name, 
 
 | Folder | For | Files |
 |---|---|---|
-| `build/css/` | Web | `tokens.css` (all tokens, Dark theme on `:root`), `theme-light.css` (`[data-theme="light"]`), `typography.css` (one class per text style) |
+| `build/css/` | Web | `tokens.css` (all tokens, Dark theme on `:root`), `theme-light.css` (`[data-theme="light"]`), `theme-dark.css` (`[data-theme="dark"]`), `typography.css` (one class per text style) |
+| `build/scss/` | Angular, any Sass project | `_tokens.scss`: one `$variable` per token pointing at the CSS variable, one `@mixin` per text style |
+| `build/web/` | Angular, React, any JS / TS | `tokens.js` + `tokens.d.ts`: typed token tree whose values are CSS variables, `setTheme()` |
 | `build/ios/` | iOS | `Colors.xcassets` (every color with a Dark appearance), `MediaverseColor.swift` (SwiftUI `Color` + `UIColor`), `MediaverseSize.swift` |
 | `build/android/` | Android XML views | `values/colors.xml` (Light), `values-night/colors.xml` (Dark), `values/dimens.xml`, `values/letter_spacing.xml` |
 | `build/android-compose/` | Jetpack Compose | `MediaverseDarkColors.kt`, `MediaverseLightColors.kt`, `MediaverseDimensions.kt` |
@@ -81,7 +83,7 @@ Both semantic files must contain the same token names. Developers use one name, 
 
 ### Themes per platform
 
-- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. Component tokens point at semantic ones (`--button-filled-background: var(--color-fill-inverse)`), so they switch too. (The build warns that `theme-light.css` references tokens outside the file; that is intended.)
+- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. Component tokens point at semantic ones (`--button-filled-background: var(--color-fill-inverse)`), so they switch too. (The build warns that the theme files reference tokens outside the file; that is intended.)
 - **iOS**: add `Colors.xcassets` to the app. `MediaverseColor.textPrimary` and `MediaverseColor.buttonFilledBackground` follow the system appearance automatically.
 - **Android**: copy the `values` and `values-night` folders into `res/`. `@color/color_text_primary` follows the system dark mode automatically.
 - **Compose**: pick `MediaverseDarkColors` or `MediaverseLightColors` with `isSystemInDarkTheme()`.
@@ -89,6 +91,73 @@ Both semantic files must contain the same token names. Developers use one name, 
 ### Text styles on the web
 
 Use the classes from `typography.css`, e.g. `class="font-body-large"`. They include letter spacing and text case, which the CSS `font` shorthand cannot hold.
+
+## 🅰️ Angular
+
+The package works in any Angular app. It is not published to npm; install it from GitHub:
+
+```bash
+npm install github:anastasiiawebdev/mediaverse_styles
+```
+
+**1. Global styles** in `angular.json` (`projects.<app>.architect.build.options.styles`):
+
+```json
+"styles": [
+  "node_modules/@mediaverse/tokens/build/css/tokens.css",
+  "node_modules/@mediaverse/tokens/build/css/theme-light.css",
+  "node_modules/@mediaverse/tokens/build/css/typography.css",
+  "src/styles.scss"
+]
+```
+
+**2. Component styles.** CSS variables pass through Angular's view encapsulation, so components can use them directly, or through the SCSS helpers:
+
+```scss
+// button.component.scss
+@use '@mediaverse/tokens/scss' as tokens;
+
+.filled {
+  background: tokens.$button-filled-background;   // = var(--button-filled-background)
+  color: tokens.$button-filled-label;
+  border-radius: tokens.$button-radius;
+  @include tokens.font-label-large;
+  &:hover { background: tokens.$button-filled-background-hover; }
+  &:focus-visible { outline: 2px solid tokens.$button-focus-ring; }
+}
+```
+
+If `@use '@mediaverse/tokens/scss'` does not resolve in your Angular version, use the file path: `@use 'node_modules/@mediaverse/tokens/build/scss/tokens' as tokens;`, or add `node_modules` to `stylePreprocessorOptions.includePaths`.
+
+**3. Theme switching** with a service:
+
+```ts
+import { DOCUMENT } from '@angular/common';
+import { Injectable, inject, signal } from '@angular/core';
+import { type Theme } from '@mediaverse/tokens';
+
+@Injectable({ providedIn: 'root' })
+export class ThemeService {
+  private readonly doc = inject(DOCUMENT);
+  readonly theme = signal<Theme>('dark');
+
+  set(theme: Theme) {
+    this.theme.set(theme);
+    this.doc.documentElement.dataset['theme'] = theme;
+  }
+}
+```
+
+With server-side rendering, set `data-theme` on `<html>` on the server, so the page does not flash Dark before switching.
+
+**4. Tokens in TypeScript** (charts, canvas, inline styles). Values are CSS variables, so they follow the theme:
+
+```ts
+import { tokens } from '@mediaverse/tokens';
+const lineColor = tokens.color.text.secondary; // 'var(--color-text-secondary)'
+```
+
+**Angular Material:** Material components use their own `--mat-sys-*` tokens. To make them follow Mediaverse, map them to these variables in a theme override, e.g. `primary: var(--color-fill-inverse)`, `surface: var(--color-surface-base)`. The mapping needs a design decision per role, so it is not generated yet.
 
 ## 📏 Units
 

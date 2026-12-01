@@ -1,0 +1,403 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ * Variables point at the CSS custom properties in tokens.css, so they follow the theme.
+ * Usage: @use "@mediaverse/tokens/scss" as tokens; then tokens.$color-text-primary, @include tokens.font-body-large;
+ */
+
+// Tokens
+$color-grey-100: var(--color-grey-100);
+$color-grey-150: var(--color-grey-150);
+$color-grey-175: var(--color-grey-175);
+$color-grey-200: var(--color-grey-200);
+$color-grey-225: var(--color-grey-225);
+$color-grey-250: var(--color-grey-250);
+$color-grey-300: var(--color-grey-300);
+$color-grey-400: var(--color-grey-400);
+$color-grey-500: var(--color-grey-500);
+$color-grey-600: var(--color-grey-600);
+$color-grey-700: var(--color-grey-700);
+$color-grey-800: var(--color-grey-800);
+$color-grey-900: var(--color-grey-900);
+$color-red-300: var(--color-red-300);
+$color-red-700: var(--color-red-700);
+$color-black: var(--color-black);
+$color-alpha-white-50: var(--color-alpha-white-50);
+$color-alpha-white-30: var(--color-alpha-white-30);
+$color-alpha-grey-800-80: var(--color-alpha-grey-800-80);
+$color-alpha-grey-800-60: var(--color-alpha-grey-800-60);
+$color-alpha-grey-800-20: var(--color-alpha-grey-800-20);
+$color-alpha-grey-800-0: var(--color-alpha-grey-800-0);
+$color-text-primary: var(--color-text-primary);
+$color-text-secondary: var(--color-text-secondary);
+$color-text-tertiary: var(--color-text-tertiary);
+$color-text-disabled: var(--color-text-disabled);
+$color-text-error: var(--color-text-error);
+$color-text-on-inverse: var(--color-text-on-inverse);
+$color-text-on-field: var(--color-text-on-field);
+$color-text-on-field-secondary: var(--color-text-on-field-secondary);
+$color-text-on-field-error: var(--color-text-on-field-error);
+$color-text-on-page: var(--color-text-on-page);
+$color-text-on-disabled: var(--color-text-on-disabled);
+$color-text-primary-hover: var(--color-text-primary-hover);
+$color-surface-base: var(--color-surface-base);
+$color-surface-overlay: var(--color-surface-overlay);
+$color-surface-raised: var(--color-surface-raised);
+$color-surface-field: var(--color-surface-field);
+$color-surface-page: var(--color-surface-page);
+$color-fill-inverse: var(--color-fill-inverse);
+$color-fill-strong: var(--color-fill-strong);
+$color-fill-subtle: var(--color-fill-subtle);
+$color-fill-disabled: var(--color-fill-disabled);
+$color-fill-inverse-hover: var(--color-fill-inverse-hover);
+$color-icon-primary: var(--color-icon-primary);
+$color-icon-on-field: var(--color-icon-on-field);
+$color-icon-on-inverse: var(--color-icon-on-inverse);
+$color-icon-primary-hover: var(--color-icon-primary-hover);
+$color-icon-disabled: var(--color-icon-disabled);
+$color-border-strong: var(--color-border-strong);
+$color-border-default: var(--color-border-default);
+$color-border-disabled: var(--color-border-disabled);
+$color-border-strong-hover: var(--color-border-strong-hover);
+$color-border-focus: var(--color-border-focus);
+$color-on-media: var(--color-on-media);
+$color-text-overlay-medium: var(--color-text-overlay-medium);
+$color-text-overlay-light: var(--color-text-overlay-light);
+$color-media-overlay-medium: var(--color-media-overlay-medium);
+$color-media-overlay-light: var(--color-media-overlay-light);
+$color-scrim-0: var(--color-scrim-0);
+$color-scrim-20: var(--color-scrim-20);
+$color-scrim-80: var(--color-scrim-80);
+$color-scrim-100: var(--color-scrim-100);
+$font-family-primary: var(--font-family-primary);
+$font-style-light: var(--font-style-light);
+$font-style-regular: var(--font-style-regular);
+$font-style-bold: var(--font-style-bold);
+$font-size-2xs: var(--font-size-2xs);
+$font-size-xs: var(--font-size-xs);
+$font-size-sm: var(--font-size-sm);
+$font-size-md: var(--font-size-md);
+$font-size-lg: var(--font-size-lg);
+$font-size-xl: var(--font-size-xl);
+$font-size-2xl: var(--font-size-2xl);
+$font-size-3xl: var(--font-size-3xl);
+$font-size-4xl: var(--font-size-4xl);
+$font-line-height-2xs: var(--font-line-height-2xs);
+$font-line-height-xs: var(--font-line-height-xs);
+$font-line-height-sm: var(--font-line-height-sm);
+$font-line-height-md: var(--font-line-height-md);
+$font-line-height-lg: var(--font-line-height-lg);
+$font-line-height-xl: var(--font-line-height-xl);
+$font-line-height-2xl: var(--font-line-height-2xl);
+$font-line-height-3xl: var(--font-line-height-3xl);
+$typography-display-small-font-family: var(--typography-display-small-font-family);
+$typography-display-small-font-weight: var(--typography-display-small-font-weight);
+$typography-display-small-font-size: var(--typography-display-small-font-size);
+$typography-display-small-line-height: var(--typography-display-small-line-height);
+$typography-display-small-letter-spacing: var(--typography-display-small-letter-spacing);
+$typography-title-extra-large-prominent-font-family: var(--typography-title-extra-large-prominent-font-family);
+$typography-title-extra-large-prominent-font-weight: var(--typography-title-extra-large-prominent-font-weight);
+$typography-title-extra-large-prominent-font-size: var(--typography-title-extra-large-prominent-font-size);
+$typography-title-extra-large-prominent-line-height: var(--typography-title-extra-large-prominent-line-height);
+$typography-title-extra-large-prominent-letter-spacing: var(--typography-title-extra-large-prominent-letter-spacing);
+$typography-title-extra-large-font-family: var(--typography-title-extra-large-font-family);
+$typography-title-extra-large-font-weight: var(--typography-title-extra-large-font-weight);
+$typography-title-extra-large-font-size: var(--typography-title-extra-large-font-size);
+$typography-title-extra-large-line-height: var(--typography-title-extra-large-line-height);
+$typography-title-extra-large-letter-spacing: var(--typography-title-extra-large-letter-spacing);
+$typography-title-large-font-family: var(--typography-title-large-font-family);
+$typography-title-large-font-weight: var(--typography-title-large-font-weight);
+$typography-title-large-font-size: var(--typography-title-large-font-size);
+$typography-title-large-line-height: var(--typography-title-large-line-height);
+$typography-title-large-letter-spacing: var(--typography-title-large-letter-spacing);
+$typography-title-large-light-font-family: var(--typography-title-large-light-font-family);
+$typography-title-large-light-font-weight: var(--typography-title-large-light-font-weight);
+$typography-title-large-light-font-size: var(--typography-title-large-light-font-size);
+$typography-title-large-light-line-height: var(--typography-title-large-light-line-height);
+$typography-title-large-light-letter-spacing: var(--typography-title-large-light-letter-spacing);
+$typography-title-medium-font-family: var(--typography-title-medium-font-family);
+$typography-title-medium-font-weight: var(--typography-title-medium-font-weight);
+$typography-title-medium-font-size: var(--typography-title-medium-font-size);
+$typography-title-medium-line-height: var(--typography-title-medium-line-height);
+$typography-title-medium-letter-spacing: var(--typography-title-medium-letter-spacing);
+$typography-title-medium-light-font-family: var(--typography-title-medium-light-font-family);
+$typography-title-medium-light-font-weight: var(--typography-title-medium-light-font-weight);
+$typography-title-medium-light-font-size: var(--typography-title-medium-light-font-size);
+$typography-title-medium-light-line-height: var(--typography-title-medium-light-line-height);
+$typography-title-medium-light-letter-spacing: var(--typography-title-medium-light-letter-spacing);
+$typography-title-small-font-family: var(--typography-title-small-font-family);
+$typography-title-small-font-weight: var(--typography-title-small-font-weight);
+$typography-title-small-font-size: var(--typography-title-small-font-size);
+$typography-title-small-line-height: var(--typography-title-small-line-height);
+$typography-title-small-letter-spacing: var(--typography-title-small-letter-spacing);
+$typography-title-small-light-font-family: var(--typography-title-small-light-font-family);
+$typography-title-small-light-font-weight: var(--typography-title-small-light-font-weight);
+$typography-title-small-light-font-size: var(--typography-title-small-light-font-size);
+$typography-title-small-light-line-height: var(--typography-title-small-light-line-height);
+$typography-title-small-light-letter-spacing: var(--typography-title-small-light-letter-spacing);
+$typography-body-extra-large-font-family: var(--typography-body-extra-large-font-family);
+$typography-body-extra-large-font-weight: var(--typography-body-extra-large-font-weight);
+$typography-body-extra-large-font-size: var(--typography-body-extra-large-font-size);
+$typography-body-extra-large-line-height: var(--typography-body-extra-large-line-height);
+$typography-body-extra-large-letter-spacing: var(--typography-body-extra-large-letter-spacing);
+$typography-body-extra-large-light-font-family: var(--typography-body-extra-large-light-font-family);
+$typography-body-extra-large-light-font-weight: var(--typography-body-extra-large-light-font-weight);
+$typography-body-extra-large-light-font-size: var(--typography-body-extra-large-light-font-size);
+$typography-body-extra-large-light-line-height: var(--typography-body-extra-large-light-line-height);
+$typography-body-extra-large-light-letter-spacing: var(--typography-body-extra-large-light-letter-spacing);
+$typography-body-large-font-family: var(--typography-body-large-font-family);
+$typography-body-large-font-weight: var(--typography-body-large-font-weight);
+$typography-body-large-font-size: var(--typography-body-large-font-size);
+$typography-body-large-line-height: var(--typography-body-large-line-height);
+$typography-body-large-letter-spacing: var(--typography-body-large-letter-spacing);
+$typography-body-large-light-font-family: var(--typography-body-large-light-font-family);
+$typography-body-large-light-font-weight: var(--typography-body-large-light-font-weight);
+$typography-body-large-light-font-size: var(--typography-body-large-light-font-size);
+$typography-body-large-light-line-height: var(--typography-body-large-light-line-height);
+$typography-body-large-light-letter-spacing: var(--typography-body-large-light-letter-spacing);
+$typography-body-medium-font-family: var(--typography-body-medium-font-family);
+$typography-body-medium-font-weight: var(--typography-body-medium-font-weight);
+$typography-body-medium-font-size: var(--typography-body-medium-font-size);
+$typography-body-medium-line-height: var(--typography-body-medium-line-height);
+$typography-body-medium-letter-spacing: var(--typography-body-medium-letter-spacing);
+$typography-body-small-font-family: var(--typography-body-small-font-family);
+$typography-body-small-font-weight: var(--typography-body-small-font-weight);
+$typography-body-small-font-size: var(--typography-body-small-font-size);
+$typography-body-small-line-height: var(--typography-body-small-line-height);
+$typography-body-small-letter-spacing: var(--typography-body-small-letter-spacing);
+$typography-label-extra-large-font-family: var(--typography-label-extra-large-font-family);
+$typography-label-extra-large-font-weight: var(--typography-label-extra-large-font-weight);
+$typography-label-extra-large-font-size: var(--typography-label-extra-large-font-size);
+$typography-label-extra-large-line-height: var(--typography-label-extra-large-line-height);
+$typography-label-extra-large-letter-spacing: var(--typography-label-extra-large-letter-spacing);
+$typography-label-large-font-family: var(--typography-label-large-font-family);
+$typography-label-large-font-weight: var(--typography-label-large-font-weight);
+$typography-label-large-font-size: var(--typography-label-large-font-size);
+$typography-label-large-line-height: var(--typography-label-large-line-height);
+$typography-label-large-letter-spacing: var(--typography-label-large-letter-spacing);
+$typography-label-large-prominent-font-family: var(--typography-label-large-prominent-font-family);
+$typography-label-large-prominent-font-weight: var(--typography-label-large-prominent-font-weight);
+$typography-label-large-prominent-font-size: var(--typography-label-large-prominent-font-size);
+$typography-label-large-prominent-line-height: var(--typography-label-large-prominent-line-height);
+$typography-label-large-prominent-letter-spacing: var(--typography-label-large-prominent-letter-spacing);
+$typography-label-medium-font-family: var(--typography-label-medium-font-family);
+$typography-label-medium-font-weight: var(--typography-label-medium-font-weight);
+$typography-label-medium-font-size: var(--typography-label-medium-font-size);
+$typography-label-medium-line-height: var(--typography-label-medium-line-height);
+$typography-label-medium-letter-spacing: var(--typography-label-medium-letter-spacing);
+$typography-label-small-font-family: var(--typography-label-small-font-family);
+$typography-label-small-font-weight: var(--typography-label-small-font-weight);
+$typography-label-small-font-size: var(--typography-label-small-font-size);
+$typography-label-small-line-height: var(--typography-label-small-line-height);
+$typography-label-small-letter-spacing: var(--typography-label-small-letter-spacing);
+$typography-label-small-prominent-font-family: var(--typography-label-small-prominent-font-family);
+$typography-label-small-prominent-font-weight: var(--typography-label-small-prominent-font-weight);
+$typography-label-small-prominent-font-size: var(--typography-label-small-prominent-font-size);
+$typography-label-small-prominent-line-height: var(--typography-label-small-prominent-line-height);
+$typography-label-small-prominent-letter-spacing: var(--typography-label-small-prominent-letter-spacing);
+$typography-label-extra-small-font-family: var(--typography-label-extra-small-font-family);
+$typography-label-extra-small-font-weight: var(--typography-label-extra-small-font-weight);
+$typography-label-extra-small-font-size: var(--typography-label-extra-small-font-size);
+$typography-label-extra-small-line-height: var(--typography-label-extra-small-line-height);
+$typography-label-extra-small-letter-spacing: var(--typography-label-extra-small-letter-spacing);
+$typography-label-extra-small-prominent-font-family: var(--typography-label-extra-small-prominent-font-family);
+$typography-label-extra-small-prominent-font-weight: var(--typography-label-extra-small-prominent-font-weight);
+$typography-label-extra-small-prominent-font-size: var(--typography-label-extra-small-prominent-font-size);
+$typography-label-extra-small-prominent-line-height: var(--typography-label-extra-small-prominent-line-height);
+$typography-label-extra-small-prominent-letter-spacing: var(--typography-label-extra-small-prominent-letter-spacing);
+$typography-label-extra-small-variant-font-family: var(--typography-label-extra-small-variant-font-family);
+$typography-label-extra-small-variant-font-weight: var(--typography-label-extra-small-variant-font-weight);
+$typography-label-extra-small-variant-font-size: var(--typography-label-extra-small-variant-font-size);
+$typography-label-extra-small-variant-line-height: var(--typography-label-extra-small-variant-line-height);
+$typography-label-extra-small-variant-letter-spacing: var(--typography-label-extra-small-variant-letter-spacing);
+$typography-label-extra-small-variant-text-case: var(--typography-label-extra-small-variant-text-case);
+$spacing-0: var(--spacing-0);
+$spacing-2: var(--spacing-2);
+$spacing-4: var(--spacing-4);
+$spacing-6: var(--spacing-6);
+$spacing-8: var(--spacing-8);
+$spacing-10: var(--spacing-10);
+$spacing-12: var(--spacing-12);
+$spacing-14: var(--spacing-14);
+$spacing-16: var(--spacing-16);
+$spacing-18: var(--spacing-18);
+$spacing-20: var(--spacing-20);
+$spacing-24: var(--spacing-24);
+$spacing-32: var(--spacing-32);
+$spacing-36: var(--spacing-36);
+$spacing-48: var(--spacing-48);
+$spacing-56: var(--spacing-56);
+$spacing-64: var(--spacing-64);
+$spacing-80: var(--spacing-80);
+$spacing-96: var(--spacing-96);
+$radius-2: var(--radius-2);
+$radius-4: var(--radius-4);
+$radius-5: var(--radius-5);
+$radius-8: var(--radius-8);
+$radius-10: var(--radius-10);
+$radius-full: var(--radius-full);
+$grid-web-xs-columns: var(--grid-web-xs-columns);
+$grid-web-xs-gutter: var(--grid-web-xs-gutter);
+$grid-web-xs-margin: var(--grid-web-xs-margin);
+$grid-web-xl-columns: var(--grid-web-xl-columns);
+$grid-web-xl-gutter: var(--grid-web-xl-gutter);
+$grid-web-xl-margin: var(--grid-web-xl-margin);
+$grid-mobile-xs-columns: var(--grid-mobile-xs-columns);
+$grid-mobile-xs-gutter: var(--grid-mobile-xs-gutter);
+$grid-mobile-xs-margin: var(--grid-mobile-xs-margin);
+$grid-mobile-md-columns: var(--grid-mobile-md-columns);
+$grid-mobile-md-gutter: var(--grid-mobile-md-gutter);
+$grid-mobile-md-margin: var(--grid-mobile-md-margin);
+$gradient-top-medium: var(--gradient-top-medium);
+$gradient-top-light: var(--gradient-top-light);
+$gradient-bottom-medium: var(--gradient-bottom-medium);
+$gradient-bottom-light: var(--gradient-bottom-light);
+$button-filled-background: var(--button-filled-background);
+$button-filled-background-hover: var(--button-filled-background-hover);
+$button-filled-background-disabled: var(--button-filled-background-disabled);
+$button-filled-label: var(--button-filled-label);
+$button-filled-label-disabled: var(--button-filled-label-disabled);
+$button-filled-icon: var(--button-filled-icon);
+$button-filled-icon-disabled: var(--button-filled-icon-disabled);
+$button-outlined-border: var(--button-outlined-border);
+$button-outlined-border-hover: var(--button-outlined-border-hover);
+$button-outlined-border-disabled: var(--button-outlined-border-disabled);
+$button-outlined-label: var(--button-outlined-label);
+$button-outlined-label-hover: var(--button-outlined-label-hover);
+$button-outlined-label-disabled: var(--button-outlined-label-disabled);
+$button-outlined-icon: var(--button-outlined-icon);
+$button-outlined-icon-hover: var(--button-outlined-icon-hover);
+$button-outlined-icon-disabled: var(--button-outlined-icon-disabled);
+$button-focus-ring: var(--button-focus-ring);
+$button-radius: var(--button-radius);
+$button-radius-pressed: var(--button-radius-pressed);
+$button-gap: var(--button-gap);
+$button-padding-y: var(--button-padding-y);
+$icon-button-background-hover: var(--icon-button-background-hover);
+$icon-button-border: var(--icon-button-border);
+$icon-button-border-hover: var(--icon-button-border-hover);
+$icon-button-border-disabled: var(--icon-button-border-disabled);
+$icon-button-icon: var(--icon-button-icon);
+$icon-button-icon-hover: var(--icon-button-icon-hover);
+$icon-button-icon-disabled: var(--icon-button-icon-disabled);
+$icon-button-focus-ring: var(--icon-button-focus-ring);
+$icon-button-radius: var(--icon-button-radius);
+$icon-button-radius-pressed: var(--icon-button-radius-pressed);
+$icon-button-gap: var(--icon-button-gap);
+$vertical-button-background-pressed: var(--vertical-button-background-pressed);
+$vertical-button-label: var(--vertical-button-label);
+$vertical-button-label-disabled: var(--vertical-button-label-disabled);
+$vertical-button-icon: var(--vertical-button-icon);
+$vertical-button-icon-disabled: var(--vertical-button-icon-disabled);
+$vertical-button-focus-ring: var(--vertical-button-focus-ring);
+$vertical-button-radius: var(--vertical-button-radius);
+$vertical-button-gap: var(--vertical-button-gap);
+$vertical-button-padding-y: var(--vertical-button-padding-y);
+
+// Text styles
+@mixin font-display-small {
+  font: normal 700 36px/44px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-extra-large-prominent {
+  font: normal 700 26px/30px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-extra-large {
+  font: normal 400 26px/30px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-large {
+  font: normal 400 22px/28px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-large-light {
+  font: normal 300 22px/28px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-medium {
+  font: normal 400 16px/24px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-medium-light {
+  font: normal 300 16px/24px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-small {
+  font: normal 400 14px/20px 'Helvetica', sans-serif;
+}
+
+@mixin font-title-small-light {
+  font: normal 300 14px/20px 'Helvetica', sans-serif;
+}
+
+@mixin font-body-extra-large {
+  font: normal 400 18px/26px 'Helvetica', sans-serif;
+  letter-spacing: 0.09px;
+}
+
+@mixin font-body-extra-large-light {
+  font: normal 300 18px/26px 'Helvetica', sans-serif;
+  letter-spacing: 0.09px;
+}
+
+@mixin font-body-large {
+  font: normal 400 16px/24px 'Helvetica', sans-serif;
+  letter-spacing: 0.08px;
+}
+
+@mixin font-body-large-light {
+  font: normal 300 16px/24px 'Helvetica', sans-serif;
+  letter-spacing: 0.08px;
+}
+
+@mixin font-body-medium {
+  font: normal 400 14px/20px 'Helvetica', sans-serif;
+  letter-spacing: 0.035px;
+}
+
+@mixin font-body-small {
+  font: normal 400 12px/16px 'Helvetica', sans-serif;
+  letter-spacing: 0.048px;
+}
+
+@mixin font-label-extra-large {
+  font: normal 300 20px/24px 'Helvetica', sans-serif;
+  letter-spacing: 0.02px;
+}
+
+@mixin font-label-large {
+  font: normal 300 16px/20px 'Helvetica', sans-serif;
+  letter-spacing: 0.016px;
+}
+
+@mixin font-label-large-prominent {
+  font: normal 400 16px/20px 'Helvetica', sans-serif;
+}
+
+@mixin font-label-medium {
+  font: normal 400 14px/16px 'Helvetica', sans-serif;
+  letter-spacing: 0.07px;
+}
+
+@mixin font-label-small {
+  font: normal 400 12px/16px 'Helvetica', sans-serif;
+  letter-spacing: 0.06px;
+}
+
+@mixin font-label-small-prominent {
+  font: normal 700 12px/16px 'Helvetica', sans-serif;
+}
+
+@mixin font-label-extra-small {
+  font: normal 400 8px/8px 'Helvetica', sans-serif;
+}
+
+@mixin font-label-extra-small-prominent {
+  font: normal 700 8px/8px 'Helvetica', sans-serif;
+}
+
+@mixin font-label-extra-small-variant {
+  font: normal 700 8px/8px 'Helvetica', sans-serif;
+  letter-spacing: 4.4px;
+  text-transform: uppercase;
+}

@@ -37,7 +37,9 @@ function platforms(theme) {
         ? [
             // Everything, with the default (dark) theme on :root
             { destination: 'tokens.css', format: 'css/variables', filter: isUseful, options: { selector: ':root', outputReferences: referenceStrings } },
-            { destination: 'typography.css', format: 'css/typography-classes', filter: isTypography }
+            { destination: 'typography.css', format: 'css/typography-classes', filter: isTypography },
+            // Lets a page force Dark (e.g. inside a Light page) or follow the system with a small script
+            { destination: `theme-${theme}.css`, format: 'css/variables', filter: isSemantic, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
           ]
         : [
             // Only the semantic colors change per theme; they point at the primitives in tokens.css.
@@ -83,6 +85,20 @@ function platforms(theme) {
   };
 
   if (isDefault) {
+    // Web frameworks (Angular, React): SCSS and an ES module whose values are the CSS variables
+    p.scss = {
+      transforms: cssTransforms,
+      buildPath: 'build/scss/',
+      files: [{ destination: '_tokens.scss', format: 'scss/css-var-references', filter: isUseful }]
+    };
+    p.web = {
+      transforms: cssTransforms,
+      buildPath: 'build/web/',
+      files: [
+        { destination: 'tokens.js', format: 'javascript/css-var-module', filter: isUseful },
+        { destination: 'tokens.d.ts', format: 'typescript/css-var-module-declarations', filter: isUseful }
+      ]
+    };
     p.ios = {
       transformGroup: 'ios-swift',
       basePxFontSize: 1,
