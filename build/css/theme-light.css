@@ -14,6 +14,7 @@
   --color-text-on-field-error: var(--color-red-700); /** Error label inside surface/field. */
   --color-text-on-page: var(--color-grey-700); /** Book text on surface/page. */
   --color-text-on-disabled: var(--color-grey-250); /** Labels on fill/disabled. */
+  --color-text-primary-hover: var(--color-black); /** Labels of hovered and pressed outlined buttons. */
   --color-surface-base: var(--color-grey-100); /** Page background, reader footer. */
   --color-surface-overlay: var(--color-grey-150); /** Cards, chips, slides. */
   --color-surface-raised: var(--color-grey-175); /** Bottom navigation, dropdowns. */
@@ -23,12 +24,17 @@
   --color-fill-strong: var(--color-grey-800); /** Solid indicators: progress, slider dots, player controls. */
   --color-fill-subtle: var(--color-grey-200); /** Decorative only: progress tracks, badges. Never use for text. */
   --color-fill-disabled: var(--color-grey-200); /** Background of disabled buttons and fields. */
+  --color-fill-inverse-hover: var(--color-black); /** Hovered and pressed filled buttons. */
   --color-icon-primary: var(--color-grey-800); /** Default icon color. */
   --color-icon-on-field: var(--color-grey-800); /** Icons inside surface/field (search, clear). */
   --color-icon-on-inverse: var(--color-grey-100); /** Icons on fill/inverse (filled buttons, active chips). */
+  --color-icon-primary-hover: var(--color-black); /** Icons of hovered and pressed buttons. */
+  --color-icon-disabled: var(--color-grey-250); /** Icons of disabled controls on page surfaces. */
   --color-border-strong: var(--color-grey-800); /** Outlined buttons, inactive chips. */
   --color-border-default: var(--color-grey-400); /** Badge outlines. Meets 3:1. */
   --color-border-disabled: var(--color-grey-250); /** Outline of disabled controls. */
+  --color-border-strong-hover: var(--color-black); /** Outline of hovered and pressed outlined buttons. */
+  --color-border-focus: var(--color-black); /** Keyboard focus ring. */
   --color-on-media: var(--color-grey-100); /** Text and icons on images and scrims. Same in both modes. */
   --color-text-overlay-medium: var(--color-alpha-white-50); /** Meta text on media. Same in both modes. */
   --color-text-overlay-light: var(--color-alpha-white-30); /** Decorative text and tracks on media. Same in both modes. */

@@ -9,6 +9,10 @@
 import UIKit
 
 public class MediaverseSize {
+    public static let buttonGap = CGFloat(8.00) /** Space between icon and label. */
+    public static let buttonPaddingY = CGFloat(14.00) /** Top and bottom padding. */
+    public static let buttonRadius = CGFloat(9999.00) /** Corner radius. */
+    public static let buttonRadiusPressed = CGFloat(10.00) /** Corner radius while pressed. */
     public static let fontLineHeight2xl = CGFloat(30.00)
     public static let fontLineHeight2xs = CGFloat(8.00)
     public static let fontLineHeight3xl = CGFloat(44.00)
@@ -34,6 +38,9 @@ public class MediaverseSize {
     public static let gridWebXlMargin = CGFloat(96.00)
     public static let gridWebXsGutter = CGFloat(16.00)
     public static let gridWebXsMargin = CGFloat(24.00)
+    public static let iconButtonGap = CGFloat(10.00) /** Internal spacing. */
+    public static let iconButtonRadius = CGFloat(9999.00) /** Corner radius. */
+    public static let iconButtonRadiusPressed = CGFloat(10.00) /** Corner radius while pressed. */
     public static let radius10 = CGFloat(10.00)
     public static let radius2 = CGFloat(2.00)
     public static let radius4 = CGFloat(4.00)
@@ -131,4 +138,7 @@ public class MediaverseSize {
     public static let typographyTitleSmallLightLetterSpacing = CGFloat(0.00)
     public static let typographyTitleSmallLightLineHeight = CGFloat(20.00)
     public static let typographyTitleSmallLineHeight = CGFloat(20.00)
+    public static let verticalButtonGap = CGFloat(10.00) /** Space between icon and label. */
+    public static let verticalButtonPaddingY = CGFloat(6.00) /** Top and bottom padding. */
+    public static let verticalButtonRadius = CGFloat(10.00) /** Corner radius of the pressed background and focus ring. */
 }

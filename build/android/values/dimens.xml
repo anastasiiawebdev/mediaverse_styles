@@ -102,4 +102,14 @@
   <dimen name="grid_mobile_xs_margin">24.00dp</dimen>
   <dimen name="grid_mobile_md_gutter">16.00dp</dimen>
   <dimen name="grid_mobile_md_margin">24.00dp</dimen>
+  <dimen name="button_radius">9999.00dp</dimen>
+  <dimen name="button_radius_pressed">10.00dp</dimen>
+  <dimen name="button_gap">8.00dp</dimen>
+  <dimen name="button_padding_y">14.00dp</dimen>
+  <dimen name="icon_button_radius">9999.00dp</dimen>
+  <dimen name="icon_button_radius_pressed">10.00dp</dimen>
+  <dimen name="icon_button_gap">10.00dp</dimen>
+  <dimen name="vertical_button_radius">10.00dp</dimen>
+  <dimen name="vertical_button_gap">10.00dp</dimen>
+  <dimen name="vertical_button_padding_y">6.00dp</dimen>
 </resources>

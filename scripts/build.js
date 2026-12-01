@@ -1,21 +1,25 @@
 // Builds the Mediaverse tokens for every theme.
 //
-//   tokens/primitives.json, typography.json, layout.json, gradient.json   shared by all themes
-//   tokens/semantic.dark.json, semantic.light.json                         one file per Figma mode
+//   Tier 1  tokens/primitives.json                              raw values
+//   Tier 2  tokens/semantic.dark.json, semantic.light.json      one file per Figma mode
+//   Tier 3  tokens/components.json                              component tokens, pointing to tier 2
+//           tokens/typography.json, layout.json, gradient.json  shared by all themes
 //
 // Dark is the default theme. Theme-independent files (sizes, typography,
 // gradients) are written once, from the dark build. Colors are written per theme.
 
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import StyleDictionary from 'style-dictionary';
-import { hooks, isColor, isSemantic, isSize, isTypography, isLetterSpacing, isUseful, referenceStrings } from './transform.js';
+import { hooks, isColor, isSemantic, isComponent, isSize, isTypography, isLetterSpacing, isUseful, referenceStrings } from './transform.js';
 
-const SHARED = ['tokens/primitives.json', 'tokens/typography.json', 'tokens/layout.json', 'tokens/gradient.json'];
+const SHARED = ['tokens/primitives.json', 'tokens/typography.json', 'tokens/layout.json', 'tokens/gradient.json', 'tokens/components.json'];
 const THEMES = ['dark', 'light'];
 const DEFAULT_THEME = 'dark';
 const PACKAGE = 'com.example.tokens'; // TODO: the app's real Kotlin package
 
 const isUsefulSize = (token) => isSize(token) && isUseful(token);
+// Colors that apps use: semantic (tier 2) and component (tier 3). Primitives stay internal.
+const isThemedColor = (token) => isColor(token) && (isSemantic(token) || isComponent(token));
 const pascal = (s) => s[0].toUpperCase() + s.slice(1);
 
 const cssTransforms = ['attribute/cti', 'name/kebab', 'size/px-web', 'color/css', 'gradient/css'];
@@ -36,7 +40,8 @@ function platforms(theme) {
             { destination: 'typography.css', format: 'css/typography-classes', filter: isTypography }
           ]
         : [
-            // Only the semantic colors change per theme; they point at the primitives in tokens.css
+            // Only the semantic colors change per theme; they point at the primitives in tokens.css.
+            // Component tokens point at semantic ones, so they follow the theme without being repeated here.
             { destination: `theme-${theme}.css`, format: 'css/variables', filter: isSemantic, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
           ]
     },
@@ -47,7 +52,7 @@ function platforms(theme) {
       buildPath: 'build/android/',
       files: [
         // Android convention: values/ is light, values-night/ is dark
-        { destination: theme === 'light' ? 'values/colors.xml' : 'values-night/colors.xml', format: 'android/resources', filter: (t) => isColor(t) && isSemantic(t), options: { resourceType: 'color' } },
+        { destination: theme === 'light' ? 'values/colors.xml' : 'values-night/colors.xml', format: 'android/resources', filter: isThemedColor, options: { resourceType: 'color' } },
         ...(isDefault
           ? [
               { destination: 'values/dimens.xml', format: 'android/resources', filter: (t) => isUsefulSize(t) && !isLetterSpacing(t), options: { resourceType: 'dimen' } },
@@ -62,7 +67,7 @@ function platforms(theme) {
       basePxFontSize: 1,
       buildPath: 'build/android-compose/',
       files: [
-        { destination: `${colorClass}.kt`, format: 'compose/object', filter: (t) => isColor(t) && isSemantic(t), options: { className: colorClass, packageName: PACKAGE } },
+        { destination: `${colorClass}.kt`, format: 'compose/object', filter: isThemedColor, options: { className: colorClass, packageName: PACKAGE } },
         ...(isDefault ? [{ destination: 'MediaverseDimensions.kt', format: 'compose/object', filter: isUsefulSize, options: { className: 'MediaverseDimensions', packageName: PACKAGE } }] : [])
       ]
     },
@@ -89,7 +94,7 @@ function platforms(theme) {
 }
 
 // ---------- iOS: one asset-catalog color per semantic token, with a dark appearance ----------
-const iosName = (token) => token.path.slice(1).join(' ').replace(/[-\s]+(\w)/g, (_, c) => c.toUpperCase());
+const iosName = (token) => token.path.slice(token.path[0] === 'color' ? 1 : 0).join(' ').replace(/[-\s]+(\w)/g, (_, c) => c.toUpperCase());
 const components = (hex) => {
   const h = hex.replace('#', '');
   const ch = (i) => `0x${h.slice(i, i + 2).toUpperCase()}`;
@@ -139,7 +144,7 @@ for (const theme of THEMES) {
   }
 
   const { allTokens } = await sd.getPlatformTokens('ios-colors');
-  colorsByTheme[theme] = new Map(allTokens.filter((t) => isColor(t) && isSemantic(t)).map((t) => [iosName(t), t.$value]));
+  colorsByTheme[theme] = new Map(allTokens.filter(isThemedColor).map((t) => [iosName(t), t.$value]));
 }
 
 writeIosColors(colorsByTheme);

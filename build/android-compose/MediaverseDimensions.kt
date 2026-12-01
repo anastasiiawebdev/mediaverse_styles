@@ -10,6 +10,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.*
 
 object MediaverseDimensions {
+  val buttonGap = 8.00.dp
+  val buttonPaddingY = 14.00.dp
+  val buttonRadius = 9999.00.dp
+  val buttonRadiusPressed = 10.00.dp
   val fontLineHeight2xl = 30.00.sp
   val fontLineHeight2xs = 8.00.sp
   val fontLineHeight3xl = 44.00.sp
@@ -35,6 +39,9 @@ object MediaverseDimensions {
   val gridWebXlMargin = 96.00.dp
   val gridWebXsGutter = 16.00.dp
   val gridWebXsMargin = 24.00.dp
+  val iconButtonGap = 10.00.dp
+  val iconButtonRadius = 9999.00.dp
+  val iconButtonRadiusPressed = 10.00.dp
   val radius10 = 10.00.dp
   val radius2 = 2.00.dp
   val radius4 = 4.00.dp
@@ -132,4 +139,7 @@ object MediaverseDimensions {
   val typographyTitleSmallLightLetterSpacing = 0.em
   val typographyTitleSmallLightLineHeight = 20.00.sp
   val typographyTitleSmallLineHeight = 20.00.sp
+  val verticalButtonGap = 10.00.dp
+  val verticalButtonPaddingY = 6.00.dp
+  val verticalButtonRadius = 10.00.dp
 }
