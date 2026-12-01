@@ -1,7 +1,7 @@
 {
   "name": "@mediaverse/tokens",
-  "version": "1.1.0",
-  "description": "Design tokens for Mediaverse, exported from Figma variables (Dark and Light themes, three tiers) and built with Style Dictionary for web (CSS, SCSS, JS/TS), iOS and Android",
+  "version": "1.2.0",
+  "description": "Design tokens for Mediaverse, exported from Figma variables (Dark and Light themes, three tiers) and built with Style Dictionary for web (CSS, JS/TS for React, SCSS), iOS and Android",
   "type": "module",
   "private": true,
   "engines": {
@@ -39,7 +39,7 @@
     "design-tokens",
     "style-dictionary",
     "figma",
-    "angular",
+    "react",
     "scss"
   ],
   "author": "Anastasiia Myronenko",

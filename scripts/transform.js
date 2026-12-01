@@ -135,7 +135,7 @@ export const hooks = {
       return `${HEADER}${rules.join('\n\n')}\n`;
     },
 
-    // SCSS for Angular (or any Sass project). Variables point at the CSS custom
+    // SCSS for Sass projects. Variables point at the CSS custom
     // properties, so they follow the theme; one mixin per text style.
     'scss/css-var-references': ({ dictionary }) => {
       const variables = dictionary.allTokens.map((token) => `$${token.name}: var(--${token.name});`);
