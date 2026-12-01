@@ -74,8 +74,8 @@ Both semantic files must contain the same token names. Developers use one name, 
 | Folder | For | Files |
 |---|---|---|
 | `build/css/` | Web | `tokens.css` (all tokens, Dark theme on `:root`), `theme-light.css` (`[data-theme="light"]`), `theme-dark.css` (`[data-theme="dark"]`), `typography.css` (one class per text style) |
-| `build/scss/` | Angular, any Sass project | `_tokens.scss`: one `$variable` per token pointing at the CSS variable, one `@mixin` per text style |
-| `build/web/` | Angular, React, any JS / TS | `tokens.js` + `tokens.d.ts`: typed token tree whose values are CSS variables, `setTheme()` |
+| `build/scss/` | Sass projects (optional) | `_tokens.scss`: one `$variable` per token pointing at the CSS variable, one `@mixin` per text style |
+| `build/web/` | React, any JS / TS | `tokens.js` + `tokens.d.ts`: typed token tree whose values are CSS variables, `setTheme()` |
 | `build/ios/` | iOS | `Colors.xcassets` (every color with a Dark appearance), `MediaverseColor.swift` (SwiftUI `Color` + `UIColor`), `MediaverseSize.swift` |
 | `build/android/` | Android XML views | `values/colors.xml` (Light), `values-night/colors.xml` (Dark), `values/dimens.xml`, `values/letter_spacing.xml` |
 | `build/android-compose/` | Jetpack Compose | `MediaverseDarkColors.kt`, `MediaverseLightColors.kt`, `MediaverseDimensions.kt` |
@@ -92,72 +92,70 @@ Both semantic files must contain the same token names. Developers use one name, 
 
 Use the classes from `typography.css`, e.g. `class="font-body-large"`. They include letter spacing and text case, which the CSS `font` shorthand cannot hold.
 
-## 🅰️ Angular
+## ⚛️ React
 
-The package works in any Angular app. It is not published to npm; install it from GitHub:
+The package works in any React app (Vite, Next.js, Create React App). It is not published to npm; install it from GitHub:
 
 ```bash
 npm install github:anastasiiawebdev/mediaverse_styles
 ```
 
-**1. Global styles** in `angular.json` (`projects.<app>.architect.build.options.styles`):
+**1. Global styles**, once in the app entry (`main.tsx`, or `app/layout.tsx` in Next.js):
 
-```json
-"styles": [
-  "node_modules/@mediaverse/tokens/build/css/tokens.css",
-  "node_modules/@mediaverse/tokens/build/css/theme-light.css",
-  "node_modules/@mediaverse/tokens/build/css/typography.css",
-  "src/styles.scss"
-]
+```ts
+import '@mediaverse/tokens/css';            // all tokens, Dark on :root
+import '@mediaverse/tokens/css/light';      // [data-theme="light"]
+import '@mediaverse/tokens/css/typography'; // .font-body-large, …
 ```
 
-**2. Component styles.** CSS variables pass through Angular's view encapsulation, so components can use them directly, or through the SCSS helpers:
+**2. Component styles** with CSS Modules (or plain CSS, styled-components, emotion: anything that reads CSS variables):
 
-```scss
-// button.component.scss
-@use '@mediaverse/tokens/scss' as tokens;
-
+```css
+/* Button.module.css */
 .filled {
-  background: tokens.$button-filled-background;   // = var(--button-filled-background)
-  color: tokens.$button-filled-label;
-  border-radius: tokens.$button-radius;
-  @include tokens.font-label-large;
-  &:hover { background: tokens.$button-filled-background-hover; }
-  &:focus-visible { outline: 2px solid tokens.$button-focus-ring; }
+  background: var(--button-filled-background);
+  color: var(--button-filled-label);
+  border-radius: var(--button-radius);
+  padding-block: var(--button-padding-y);
+}
+.filled:hover { background: var(--button-filled-background-hover); }
+.filled:focus-visible { outline: 2px solid var(--button-focus-ring); }
+```
+
+```tsx
+import styles from './Button.module.css';
+
+export function Button({ children }: { children: React.ReactNode }) {
+  return <button className={`${styles.filled} font-label-large`}>{children}</button>;
 }
 ```
 
-If `@use '@mediaverse/tokens/scss'` does not resolve in your Angular version, use the file path: `@use 'node_modules/@mediaverse/tokens/build/scss/tokens' as tokens;`, or add `node_modules` to `stylePreprocessorOptions.includePaths`.
+**3. Tokens in TypeScript** with autocomplete. Values are CSS variables, so they follow the theme:
 
-**3. Theme switching** with a service:
-
-```ts
-import { DOCUMENT } from '@angular/common';
-import { Injectable, inject, signal } from '@angular/core';
-import { type Theme } from '@mediaverse/tokens';
-
-@Injectable({ providedIn: 'root' })
-export class ThemeService {
-  private readonly doc = inject(DOCUMENT);
-  readonly theme = signal<Theme>('dark');
-
-  set(theme: Theme) {
-    this.theme.set(theme);
-    this.doc.documentElement.dataset['theme'] = theme;
-  }
-}
-```
-
-With server-side rendering, set `data-theme` on `<html>` on the server, so the page does not flash Dark before switching.
-
-**4. Tokens in TypeScript** (charts, canvas, inline styles). Values are CSS variables, so they follow the theme:
-
-```ts
+```tsx
 import { tokens } from '@mediaverse/tokens';
-const lineColor = tokens.color.text.secondary; // 'var(--color-text-secondary)'
+
+<div style={{ background: tokens.color.surface.overlay, borderRadius: tokens.radius['8'] }} />
 ```
 
-**Angular Material:** Material components use their own `--mat-sys-*` tokens. To make them follow Mediaverse, map them to these variables in a theme override, e.g. `primary: var(--color-fill-inverse)`, `surface: var(--color-surface-base)`. The mapping needs a design decision per role, so it is not generated yet.
+**4. Theme switching** with a small hook:
+
+```tsx
+import { useEffect, useState } from 'react';
+import { setTheme, type Theme } from '@mediaverse/tokens';
+
+export function useTheme(initial: Theme = 'dark') {
+  const [theme, set] = useState<Theme>(initial);
+  useEffect(() => setTheme(theme), [theme]);
+  return [theme, set] as const;
+}
+```
+
+Changing `data-theme` on `<html>` restyles the whole page in the browser; React does not re-render components for it. In Next.js, render `<html data-theme="…">` on the server (from a cookie), so the page does not flash Dark before switching.
+
+**Sass users:** `@use '@mediaverse/tokens/scss' as tokens;` gives `tokens.$button-filled-background` and text-style mixins like `@include tokens.font-body-large;`.
+
+**Tailwind:** not generated yet. A preset that maps class names to these CSS variables (e.g. `bg-button-filled-background`) can be added if the project uses Tailwind.
 
 ## 📏 Units
 

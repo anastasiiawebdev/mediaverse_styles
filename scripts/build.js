@@ -85,7 +85,7 @@ function platforms(theme) {
   };
 
   if (isDefault) {
-    // Web frameworks (Angular, React): SCSS and an ES module whose values are the CSS variables
+    // Web apps (React): an ES module whose values are the CSS variables, plus SCSS for Sass users
     p.scss = {
       transforms: cssTransforms,
       buildPath: 'build/scss/',
