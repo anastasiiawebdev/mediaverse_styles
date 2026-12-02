@@ -34,7 +34,9 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
-    "lint": "node lint/run.js"
+    "lint": "node lint/run.js",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static"
   },
   "keywords": [
     "design-tokens",
@@ -46,7 +48,17 @@
   "author": "Anastasiia Myronenko",
   "license": "ISC",
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.1",
+    "@storybook/addon-docs": "^11.0.1",
+    "@storybook/react-vite": "^11.0.1",
     "@terrazzo/cli": "^2.11.0",
-    "style-dictionary": "^5.0.0"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.1",
+    "style-dictionary": "^5.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

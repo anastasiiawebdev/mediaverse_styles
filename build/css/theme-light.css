@@ -44,4 +44,35 @@
   --color-scrim-20: var(--color-alpha-grey-800-20); /** Gradient stop over key art. Same in both modes. */
   --color-scrim-80: var(--color-alpha-grey-800-80); /** Gradient stop over key art. Same in both modes. */
   --color-scrim-100: var(--color-grey-800); /** Gradient stop over key art. Same in both modes. */
+  --button-filled-background: var(--color-fill-inverse); /** Filled button: enabled and focused. */
+  --button-filled-background-hover: var(--color-fill-inverse-hover); /** Filled button: hovered and pressed. */
+  --button-filled-background-disabled: var(--color-fill-disabled); /** Filled button: disabled. */
+  --button-filled-label: var(--color-text-on-inverse); /** Filled button label. */
+  --button-filled-label-disabled: var(--color-text-on-disabled); /** Filled button label: disabled. */
+  --button-filled-icon: var(--color-icon-on-inverse); /** Filled button icon. */
+  --button-filled-icon-disabled: var(--color-text-on-disabled); /** Filled button icon: disabled. */
+  --button-outlined-border: var(--color-border-strong); /** Outlined button: enabled and focused. */
+  --button-outlined-border-hover: var(--color-border-strong-hover); /** Outlined button: hovered and pressed. */
+  --button-outlined-border-disabled: var(--color-border-disabled); /** Outlined button: disabled. */
+  --button-outlined-label: var(--color-text-primary); /** Outlined button label. */
+  --button-outlined-label-hover: var(--color-text-primary-hover); /** Outlined button label: hovered and pressed. */
+  --button-outlined-label-disabled: var(--color-text-disabled); /** Outlined button label: disabled. */
+  --button-outlined-icon: var(--color-icon-primary); /** Outlined button icon. */
+  --button-outlined-icon-hover: var(--color-icon-primary-hover); /** Outlined button icon: hovered and pressed. */
+  --button-outlined-icon-disabled: var(--color-icon-disabled); /** Outlined button icon: disabled. */
+  --button-focus-ring: var(--color-border-focus); /** Focus ring around buttons. */
+  --icon-button-background-hover: var(--color-surface-overlay); /** Standard icon button: hovered and pressed. */
+  --icon-button-border: var(--color-border-strong); /** Outlined icon button: enabled and focused. */
+  --icon-button-border-hover: var(--color-border-strong-hover); /** Outlined icon button: hovered and pressed. */
+  --icon-button-border-disabled: var(--color-border-disabled); /** Outlined icon button: disabled. */
+  --icon-button-icon: var(--color-icon-primary); /** Icon. */
+  --icon-button-icon-hover: var(--color-icon-primary-hover); /** Icon of outlined icon button: hovered and pressed. */
+  --icon-button-icon-disabled: var(--color-icon-disabled); /** Icon: disabled. */
+  --icon-button-focus-ring: var(--color-border-focus); /** Focus ring. */
+  --vertical-button-background-pressed: var(--color-surface-overlay); /** Pressed background. */
+  --vertical-button-label: var(--color-text-primary); /** Label. */
+  --vertical-button-label-disabled: var(--color-text-disabled); /** Label: disabled. */
+  --vertical-button-icon: var(--color-icon-primary); /** Icon. */
+  --vertical-button-icon-disabled: var(--color-icon-disabled); /** Icon: disabled. */
+  --vertical-button-focus-ring: var(--color-border-focus); /** Focus ring. */
 }
