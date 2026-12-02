@@ -24,11 +24,35 @@ Requires Node.js 22 or newer.
 
 ```bash
 npm ci
-npm run build
+npm run lint    # check the tokens (Terrazzo), both themes
+npm run build   # generate build/ (Style Dictionary)
 ```
 
 Generated files are written to `build/`. Do not edit them by hand: change the variables in Figma, export, and rebuild.
-A GitHub Action runs the build on every pull request and fails if `build/` is out of date.
+A GitHub Action runs the lint and the build on every pull request. It fails if a check fails or if `build/` is out of date.
+
+## ✅ Token checks (Terrazzo)
+
+[Terrazzo](https://terrazzo.app) checks the tokens before they are built; Style Dictionary still generates every output. The rules live in `lint/rules.js` and run once per theme, because the Dark and Light files use the same token names.
+
+| Check | Rule | What it catches |
+|---|---|---|
+| **Contrast** | `a11y/min-contrast` | 55 foreground / background pairs, checked in Dark and Light: 4.5:1 for text, 3:1 for large text, icons, borders and indicators (WCAG 2.2 AA). Disabled states are exempt and not listed |
+| **Naming** | `core/consistent-naming` | Names must be kebab-case (`on-field-secondary`). Text styles keep their Figma names (`typography.body.extra large.fontSize`) |
+| **Descriptions** | `core/descriptions` | Every semantic, component and gradient token needs a description |
+| **Duplicates** | `core/duplicate-values` | Two primitive colors with the same value |
+| **Types** | `core/required-type`, `core/valid-color` | Every token has a `$type`; colors are valid |
+
+When a pair fails, the output names it:
+
+```
+✗ light:
+  lint:a11y/min-contrast: color.text.tertiary on color.surface.base failed; expected 4.5, got 2.52 (AA)
+```
+
+**Adding a pair:** when a new text/background combination is designed, add it to `contrastPairs` in `lint/rules.js`.
+
+**Not checked yet:** the export writes hex colors and unitless px numbers, while the DTCG 2025.10 format uses objects (`{ "value": 16, "unit": "px" }`). Until the export moves to that format, `core/valid-dimension` is off and `a11y/min-font-size` cannot run. Translucent colors (`text-overlay/*`) are not checked, because Terrazzo does not blend alpha with the background.
 
 ## 🧩 Figma setup
 
@@ -175,7 +199,8 @@ Text properties with their default value (`fontStyle: normal`, `textCase: none`,
 tokens/                       # Source tokens exported from Figma variables (DTCG format)
 scripts/build.js              # Runs Style Dictionary once per theme, writes the iOS asset catalog
 scripts/transform.js          # Custom preprocessor, transforms and formats
-.github/workflows/build.yml   # CI build check
+lint/                         # Terrazzo lint: rules.js (shared rules, contrast pairs), one config per theme, run.js
+.github/workflows/build.yml   # CI: lint + build check
 build/                        # Generated output (committed)
 ```
 
