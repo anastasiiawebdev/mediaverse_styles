@@ -1,0 +1,128 @@
+/*
+ * Mediaverse Button: built only from component tokens (--button-*), which
+ * point to semantic tokens, so Dark / Light switch via data-theme.
+ * Figma: Buttons > Button (Style × State).
+ */
+
+.button {
+  /* Layout: Figma auto layout, horizontal, centered */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  min-height: 48px; /* touch target, from the Figma component description */
+  padding-block: var(--button-padding-y);
+  /* Figma uses a fixed 343px width with no side padding; code needs side padding
+     when the width follows the label. TODO: add a button/padding-x token in Figma. */
+  padding-inline: var(--button-padding-x, var(--spacing-24));
+  border: 0;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+
+  /* Label: text style Label/Large; hover and pressed use Label/Large Prominent */
+  font-family: var(--typography-label-large-font-family), 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--typography-label-large-font-size);
+  line-height: var(--typography-label-large-line-height);
+  font-weight: var(--typography-label-large-font-weight);
+  letter-spacing: var(--typography-label-large-letter-spacing);
+
+  transition: background-color 120ms ease, box-shadow 120ms ease, color 120ms ease, border-radius 120ms ease;
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.icon > svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* Hovered and pressed: Label/Large Prominent */
+.button:hover:not(:disabled),
+.button:active:not(:disabled),
+.is-hovered,
+.is-pressed {
+  font-weight: var(--typography-label-large-prominent-font-weight);
+  letter-spacing: var(--typography-label-large-prominent-letter-spacing);
+}
+
+/* Pressed: corner radius 10 */
+.button:active:not(:disabled),
+.is-pressed {
+  border-radius: var(--button-radius-pressed);
+}
+
+/* Focused: 1px ring, 2px outside the button */
+.button:focus-visible,
+.is-focused {
+  outline: 1px solid var(--button-focus-ring);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Filled ---------- */
+.filled {
+  background-color: var(--button-filled-background);
+  color: var(--button-filled-label);
+}
+.filled .icon { color: var(--button-filled-icon); }
+
+.filled:hover:not(:disabled),
+.filled:active:not(:disabled),
+.filled.is-hovered,
+.filled.is-pressed {
+  background-color: var(--button-filled-background-hover);
+}
+
+.filled:disabled {
+  background-color: var(--button-filled-background-disabled);
+  color: var(--button-filled-label-disabled);
+}
+.filled:disabled .icon { color: var(--button-filled-icon-disabled); }
+
+/* ---------- Outlined ---------- */
+/* Figma strokes are inside the button: an inset shadow keeps the size stable
+   when the stroke grows from 0.5px to 1px on hover. */
+.outlined {
+  background-color: transparent;
+  color: var(--button-outlined-label);
+  box-shadow: inset 0 0 0 0.5px var(--button-outlined-border);
+}
+.outlined .icon { color: var(--button-outlined-icon); }
+
+.outlined:hover:not(:disabled),
+.outlined:active:not(:disabled),
+.outlined.is-hovered,
+.outlined.is-pressed {
+  color: var(--button-outlined-label-hover);
+  box-shadow: inset 0 0 0 1px var(--button-outlined-border-hover);
+}
+.outlined:hover:not(:disabled) .icon,
+.outlined:active:not(:disabled) .icon,
+.outlined.is-hovered .icon,
+.outlined.is-pressed .icon {
+  color: var(--button-outlined-icon-hover);
+}
+
+.outlined:disabled {
+  color: var(--button-outlined-label-disabled);
+  box-shadow: inset 0 0 0 0.5px var(--button-outlined-border-disabled);
+}
+.outlined:disabled .icon { color: var(--button-outlined-icon-disabled); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

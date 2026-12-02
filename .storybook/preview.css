@@ -1,0 +1,6 @@
+/* Page background and text follow the theme tokens, like a real Mediaverse page. */
+body,
+.docs-story {
+  background: var(--color-surface-base);
+  color: var(--color-text-primary);
+}

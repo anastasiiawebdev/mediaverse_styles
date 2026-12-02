@@ -107,7 +107,7 @@ Both semantic files must contain the same token names. Developers use one name, 
 
 ### Themes per platform
 
-- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. Component tokens point at semantic ones (`--button-filled-background: var(--color-fill-inverse)`), so they switch too. (The build warns that the theme files reference tokens outside the file; that is intended.)
+- **Web**: load `tokens.css` and `theme-light.css`, then switch with `<html data-theme="light">`. The Light file only redefines the semantic colors and points them at the primitives, e.g. `--color-text-primary: var(--color-grey-800)`. Component colors point at semantic ones (`--button-filled-background: var(--color-fill-inverse)`) and are repeated in each theme file, so they also switch correctly inside a nested `data-theme` section (CSS resolves `var()` where a variable is declared). (The build warns that the theme files reference tokens outside the file; that is intended.)
 - **iOS**: add `Colors.xcassets` to the app. `MediaverseColor.textPrimary` and `MediaverseColor.buttonFilledBackground` follow the system appearance automatically.
 - **Android**: copy the `values` and `values-night` folders into `res/`. `@color/color_text_primary` follows the system dark mode automatically.
 - **Compose**: pick `MediaverseDarkColors` or `MediaverseLightColors` with `isSystemInDarkTheme()`.
@@ -181,6 +181,29 @@ Changing `data-theme` on `<html>` restyles the whole page in the browser; React 
 
 **Tailwind:** not generated yet. A preset that maps class names to these CSS variables (e.g. `bg-button-filled-background`) can be added if the project uses Tailwind.
 
+## 📖 Storybook
+
+A React `Button` built from the component tokens, documented in Storybook.
+
+```bash
+npm run build            # Storybook reads the generated CSS and JS from build/
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static site in storybook-static/
+```
+
+| Story | Shows |
+|---|---|
+| Filled, Outlined, Without Icon, Disabled, Full Width | Each variant with controls for label, icon, style and state |
+| All States | Every Style × State combination, like the Figma component set |
+| Dark And Light | The state matrix in both themes side by side |
+| Tokens | The `button/*` component tokens with swatches |
+
+- **Theme switch**: the toolbar's *Theme* menu sets `data-theme` on `<html>`, the same switch an app uses.
+- **Accessibility**: the a11y panel runs axe on every story. Both themes currently report no violations.
+- **Files**: `components/Button/` (component, CSS Module, stories), `components/icons/PenIcon.tsx` (exported from Figma), `.storybook/` (config, theme switch).
+
+The component uses only `--button-*` tokens. One value is not a token yet: side padding. Figma uses a fixed 343px width without side padding; in code the width follows the label, so the CSS falls back to `spacing/24` until a `button/padding-x` token exists.
+
 ## 📏 Units
 
 Figma exports sizes as unitless **px** numbers. Each platform gets its native unit:
@@ -199,6 +222,8 @@ Text properties with their default value (`fontStyle: normal`, `textCase: none`,
 tokens/                       # Source tokens exported from Figma variables (DTCG format)
 scripts/build.js              # Runs Style Dictionary once per theme, writes the iOS asset catalog
 scripts/transform.js          # Custom preprocessor, transforms and formats
+components/                   # React components using the tokens, with Storybook stories
+.storybook/                   # Storybook config and Dark/Light theme switch
 lint/                         # Terrazzo lint: rules.js (shared rules, contrast pairs), one config per theme, run.js
 .github/workflows/build.yml   # CI: lint + build check
 build/                        # Generated output (committed)

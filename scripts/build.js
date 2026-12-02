@@ -20,6 +20,10 @@ const PACKAGE = 'com.example.tokens'; // TODO: the app's real Kotlin package
 const isUsefulSize = (token) => isSize(token) && isUseful(token);
 // Colors that apps use: semantic (tier 2) and component (tier 3). Primitives stay internal.
 const isThemedColor = (token) => isColor(token) && (isSemantic(token) || isComponent(token));
+// Tokens repeated inside each [data-theme] selector. Component colors are repeated too: CSS resolves
+// var() where a custom property is declared, so --button-*: var(--color-*) declared only on :root
+// would keep the :root theme inside a nested data-theme section.
+const isThemeScoped = (token) => isSemantic(token) || (isComponent(token) && isColor(token));
 const pascal = (s) => s[0].toUpperCase() + s.slice(1);
 
 const cssTransforms = ['attribute/cti', 'name/kebab', 'size/px-web', 'color/css', 'gradient/css'];
@@ -39,12 +43,11 @@ function platforms(theme) {
             { destination: 'tokens.css', format: 'css/variables', filter: isUseful, options: { selector: ':root', outputReferences: referenceStrings } },
             { destination: 'typography.css', format: 'css/typography-classes', filter: isTypography },
             // Lets a page force Dark (e.g. inside a Light page) or follow the system with a small script
-            { destination: `theme-${theme}.css`, format: 'css/variables', filter: isSemantic, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
+            { destination: `theme-${theme}.css`, format: 'css/variables', filter: isThemeScoped, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
           ]
         : [
-            // Only the semantic colors change per theme; they point at the primitives in tokens.css.
-            // Component tokens point at semantic ones, so they follow the theme without being repeated here.
-            { destination: `theme-${theme}.css`, format: 'css/variables', filter: isSemantic, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
+            // Semantic colors change per theme and point at the primitives in tokens.css.
+            { destination: `theme-${theme}.css`, format: 'css/variables', filter: isThemeScoped, options: { selector: `[data-theme="${theme}"]`, outputReferences: referenceStrings } }
           ]
     },
 

@@ -18,6 +18,8 @@ jobs:
       - name: Check tokens (Terrazzo lint, both themes)
         run: npm run lint
       - run: npm run build
+      - name: Build Storybook
+        run: npm run build-storybook
       - name: Check committed build/ is up to date
         run: |
           if [ -n "$(git status --porcelain build)" ]; then
